@@ -24,19 +24,11 @@ export function AboutPageHero() {
               reliable service on every project.
             </p>
           </div>
-          <a
-            href="sms:+15626436373"
-            onClick={() => {
-              window.gtag?.("event", "conversion", {
-                send_to: "AW-18199502292/kiCoCP60vrscENS7meZD",
-              });
-            }}
-          >
             <Button 
             variant="navblur"
             href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start">
               GET SCHEDULE</Button>
-          </a>
+          
         </div>
       </div>
     </div>
