@@ -32,7 +32,10 @@ export function AboutPageHero() {
               });
             }}
           >
-            <Button variant="navblur">GET SCHEDULE</Button>
+            <Button 
+            variant="navblur"
+            href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start">
+              GET SCHEDULE</Button>
           </a>
         </div>
       </div>
