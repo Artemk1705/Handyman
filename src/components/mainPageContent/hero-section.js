@@ -58,7 +58,7 @@ export function MainPageHero() {
             <ContactButton
               variant="blur"
               text="GET ESTIMATE"
-              href="https://book.housecallpro.com/book/Hritsev--Co/e668808153154b5fb4c9b36835d07026?v2=true"
+              href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start"
             />
           </div>
           <h1 className="font-header company-yellow text-6xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase text-shadow-lg">
