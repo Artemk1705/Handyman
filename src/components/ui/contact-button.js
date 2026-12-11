@@ -10,39 +10,48 @@ export function ContactButton({
   className = "",
 }) {
   const isCall = type === "call";
+  const isBooking = href.includes("squareup.com/appointments");
+  const isPhone = href.startsWith("tel:");
 
-  const buttonText = text || (isCall ? "CALL US" : "GET SCHEDULE");
+  const buttonText =
+    text || (isCall ? "CALL US" : "GET SCHEDULE");
 
   const handleClick = () => {
-    // Google Ads
-    window.gtag?.("event", "conversion", {
-      send_to: "AW-18199502292/kiCoCP60vrscENS7meZD",
-    });
+    console.log("ContactButton clicked:", href);
 
     // ChatGPT Ads — Booking
-    if (href.startsWith("https://app.squareup.com/appointments/")) {
+    if (isBooking) {
+      console.log("OpenAI Booking triggered");
+
       window.oaiq?.("measure", "lead_created", {
         type: "customer_action",
       });
-
-      console.log("OpenAI Ads: Booking triggered");
     }
 
-    // ChatGPT Ads — Phone call
-    else if (href.startsWith("tel:")) {
+    // ChatGPT Ads — Phone
+    if (isPhone) {
       window.oaiq?.(
         "measure",
         "custom",
         { type: "custom" },
         { custom_event_name: "phone" }
       );
-
-      console.log("OpenAI Ads: Phone triggered");
     }
+
+    // Google Ads
+    window.gtag?.("event", "conversion", {
+      send_to: "AW-18199502292/kiCoCP60vrscENS7meZD",
+    });
   };
 
   return (
-    <a href={href} className={className} onClick={handleClick}>
+    <a
+      href={href}
+      className={className}
+      onClick={handleClick}
+      target={isBooking ? "_blank" : undefined}
+      rel={isBooking ? "noopener noreferrer" : undefined}
+    >
       <Button variant={variant}>{buttonText}</Button>
     </a>
   );
