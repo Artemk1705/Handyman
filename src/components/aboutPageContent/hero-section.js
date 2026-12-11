@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { ContactButton } from "@/components/contactButton";
 import Link from "next/link";
 
 export function AboutPageHero() {
@@ -24,15 +24,11 @@ export function AboutPageHero() {
               reliable service on every project.
             </p>
           </div>
-            <Button 
-            onClick={() => {
-    window.oaiq?.("measure", "lead_created", {
-      type: "customer_action"
-    });
-  }}
-            variant="navblur"
-            href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start">
-              GET SCHEDULE</Button>
+   <ContactButton
+  variant="navblur"
+  text="GET SCHEDULE"
+  href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start"
+/>
   
         </div>
       </div>

@@ -66,11 +66,11 @@ function Navbar() {
             </Link>
           </li>
           <li className="main_bar">
-            <ContactButton onClick={() => {
-    window.oaiq?.("measure", "lead_created", {
-      type: "customer_action"
-    });
-  }} type="sms" variant="schedule" text="GET ESTIMATE"  href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start" />
+ <ContactButton
+  variant="schedule"
+  text="GET ESTIMATE"
+  href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start"
+/>
           </li>
         </ul>
       </div>

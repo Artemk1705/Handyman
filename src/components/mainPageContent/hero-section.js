@@ -55,15 +55,10 @@ export function MainPageHero() {
           "
         >
           <div className="mb-12 flex justify-center xl:justify-start w-full">
-       <ContactButton
+   <ContactButton
   variant="blur"
   text="GET ESTIMATE"
   href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start"
-  onClick={() => {
-    window.oaiq?.("measure", "lead_created", {
-      type: "customer_action"
-    });
-  }}
 />
           </div>
           <h1 className="font-header company-yellow text-6xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase text-shadow-lg">
