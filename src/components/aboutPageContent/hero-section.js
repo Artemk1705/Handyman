@@ -1,5 +1,4 @@
-import { ContactButton } from "@/components/contactButton";
-import Link from "next/link";
+import { ContactButton } from "@/components/ui/contact-button";
 
 export function AboutPageHero() {
   return (
