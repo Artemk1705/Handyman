@@ -25,10 +25,15 @@ export function AboutPageHero() {
             </p>
           </div>
             <Button 
+            onClick={() => {
+    window.oaiq?.("measure", "lead_created", {
+      type: "customer_action"
+    });
+  }}
             variant="navblur"
             href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start">
               GET SCHEDULE</Button>
-          
+  
         </div>
       </div>
     </div>
