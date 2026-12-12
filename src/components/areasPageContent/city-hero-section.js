@@ -10,7 +10,12 @@ export function CityHeroSection({ title, backgroundImage }) {
         <h1 className="font-header company-yellow text-6xl sm:text-3xl md:text-7xl lg:text-8xl xl:text-8xl uppercase text-shadow-lg mb-10">
           {title}
         </h1>
-        <ContactButton type="sms" variant="navblur" text="GET ESTIMATE" />
+        <ContactButton
+          type="estimate"
+          variant="navblur"
+          text="GET ESTIMATE"
+          href="#estimate-form"
+        />
       </div>
     </div>
   );

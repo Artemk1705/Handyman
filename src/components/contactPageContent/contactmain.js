@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SITE_CONFIG } from "@/config/site";
 
 export function Contactmain() {
   return (
@@ -8,11 +9,15 @@ export function Contactmain() {
           <h2>Contact Information</h2>
           <div className="flex flex-col py-5 leading-8">
             <h4>Address</h4>
-            <p>Sarasota, FL 34243</p>
+            <p>{SITE_CONFIG.location}</p>
           </div>
           <div className="flex flex-col py-5 leading-8">
             <h4>Phone</h4>
-            <p>562-643-6373</p>
+            <p>
+              <a href={SITE_CONFIG.phoneHref} className="underline font-bold">
+                {SITE_CONFIG.phoneDisplay}
+              </a>
+            </p>
           </div>
           <div className="flex flex-col py-5 leading-8">
             <h4>Working Hours</h4>
@@ -23,55 +28,42 @@ export function Contactmain() {
             <h4>Feedback</h4>
             <p>
               Dear customers, your feedback is important to us! If you have any
-              questions, comments, or inquiries, please fill out the contact
-              form or reach out to us using the contact details provided above.
-              We will be happy to answer all your questions and provide the
-              necessary information.
+              questions, comments, or inquiries, please fill out the estimate
+              form above or reach out to us using the contact details provided.
             </p>
           </div>
           <div className="py-5">
-            Thank you for your interest in our Hritsev Remodel company
+            Thank you for your interest in {SITE_CONFIG.brandName}
           </div>
           <div className=" company-blue-bg flex flex-col items-center shadow-xl rounded-2xl p-7 ml-2 mt-2 box-shadow">
             <h2 className="social_title mx-4">Our social networks</h2>
             <div className="flex justify-evenly py-4">
-              <a href="" target="_blank" rel="noopener noreferrer" title="">
-                <Image
-                  className="footer_icon"
-                  src="/images/LogoFooter/facebook.webp"
-                  alt=""
-                  loading="lazy"
-                  width={700}
-                  height={500}
-                />
-              </a>
-              <a href="" target="_blank" rel="noopener noreferrer" title="">
+              <a
+                href="https://www.linkedin.com/company/hritsev-bright-fix/?viewAsMember=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="LinkedIn"
+              >
                 <Image
                   className="footer_icon"
                   src="/images/LogoFooter/link-logo.webp"
-                  alt=""
+                  alt="LinkedIn"
                   loading="lazy"
                   width={700}
                   height={500}
                 />
               </a>
 
-              <a href="" target="_blank" rel="noopener noreferrer" title="">
+              <a
+                href="https://www.instagram.com/hritsevremodel"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+              >
                 <Image
                   className="footer_icon"
-                  src="/images/LogoFooter/youtube-logo.webp"
-                  alt=""
-                  loading="lazy"
-                  width={700}
-                  height={500}
-                />
-              </a>
-
-              <a href="" target="_blank" rel="noopener noreferrer" title="">
-                <Image
-                  className="footer_icon"
-                  src="/images/LogoFooter/tik-logo.webp"
-                  alt=""
+                  src="/images/LogoFooter/insta-logo.webp"
+                  alt="Instagram"
                   loading="lazy"
                   width={700}
                   height={500}

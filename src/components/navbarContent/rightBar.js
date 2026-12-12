@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { SITE_CONFIG } from "@/config/site";
 
 export function RightNav() {
   return (
     <div className="flex justify-end font-semibold w-screen pr-15 py-4">
       <a
         className="nav_right_link_container text-lg xl:text-base"
-        href="tel:+15626436373"
+        href={SITE_CONFIG.phoneHref}
         onClick={() => {
           // Google Ads
           window.gtag?.("event", "conversion", {
-            send_to: "AW-18199502292/kiCoCP60vrscENS7meZD",
+            send_to: SITE_CONFIG.googleAdsCallConversion,
           });
 
           // ChatGPT Ads
@@ -23,7 +24,7 @@ export function RightNav() {
           );
         }}
       >
-        Call today +1 (562) 643-6373
+        Call today {SITE_CONFIG.phoneDisplay}
       </a>
 
       <Link

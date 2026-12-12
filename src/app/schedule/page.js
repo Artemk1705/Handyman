@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import "../../assets/styles/equip.css";
-import { ScheduleForm } from "@/components/scgedulePageContent/scheduleForm";
+import { EstimateForm } from "@/components/ui/estimate-form";
 
-export default function EquipmentPage() {
+export default function SchedulePage() {
   return (
     <div>
-      <ScheduleForm />
+      <EstimateForm title="Schedule Your Free Estimate" />
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { MainPageHero } from "./hero-section";
 import { PreviewSection } from "@/components/ui/preview";
 import { Button } from "../ui/button";
 import { WorksSlider } from "../ui/swiper-pictures";
+import { EstimateForm } from "../ui/estimate-form";
 
 const ReviewBlock = dynamic(
   () => import("../ui/rewies").then((mod) => mod.ReviewBlock),
@@ -21,6 +22,7 @@ export function Main() {
     <div className="container">
       <div className="main_content">
         <MainPageHero />
+        <EstimateForm />
         <Button
           variant="scroll"
           onClick={() =>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SITE_CONFIG } from "@/config/site";
 
 export function LeftFootbar() {
   return (
@@ -6,19 +7,19 @@ export function LeftFootbar() {
       <div className="text-center company-blue-text leading-7 py-5">
         <h3 className="py-4">Company Information</h3>
         <div>
-          <strong>Hritsev Remodel</strong>
-          <br /> Sarasota, FL 34243
+          <strong>{SITE_CONFIG.brandName}</strong>
+          <br /> {SITE_CONFIG.location}
           <br /> Phone:{" "}
           <a
             className="font-bold underline"
-            href="sms:+15626436373"
+            href={SITE_CONFIG.phoneHref}
             onClick={() => {
               window.gtag?.("event", "conversion", {
-                send_to: "AW-18199502292/kiCoCP60vrscENS7meZD",
+                send_to: SITE_CONFIG.googleAdsCallConversion,
               });
             }}
           >
-            (562) 643-6373
+            {SITE_CONFIG.phoneDisplay}
           </a>
         </div>
       </div>
@@ -26,42 +27,31 @@ export function LeftFootbar() {
       <div className="text-center company-blue-text py-4">
         <h3>Connect With Us</h3>
         <div className="flex justify-evenly py-4">
-          <a href="" target="_blank" rel="noopener noreferrer" title="">
-            <Image
-              className="footer_icon"
-              src="/images/LogoFooter/facebook.webp"
-              alt=""
-              loading="lazy"
-              width={700}
-              height={500}
-            />
-          </a>
-
           <a
             href="https://www.linkedin.com/company/hritsev-bright-fix/?viewAsMember=true"
             target="_blank"
             rel="noopener noreferrer"
-            title=""
+            title="LinkedIn"
           >
             <Image
               className="footer_icon"
               src="/images/LogoFooter/link-logo.webp"
-              alt=""
+              alt="LinkedIn"
               loading="lazy"
               width={700}
               height={500}
             />
           </a>
           <a
-            href="https://www.instagram.com/hritsevremodel?fbclid=IwY2xjawSVfBVleHRuA2FlbQIxMABicmlkETF5ZldFQ0d5eGtCa2xCZmppc3J0YwZhcHBfaWQPNTE0NzcxNTY5MjI4MDYxAAEeyS0eMMX_yWHEnrB4wvvhL1zlkMoyZTxMyErqyEUoE3s-xjP4zFBfP2-zvBs_aem_7DvkWO26BxEXn2IEXnrIhA"
+            href="https://www.instagram.com/hritsevremodel"
             target="_blank"
             rel="noopener noreferrer"
-            title=""
+            title="Instagram"
           >
             <Image
               className="footer_icon"
               src="/images/LogoFooter/insta-logo.webp"
-              alt=""
+              alt="Instagram"
               loading="lazy"
               width={700}
               height={500}

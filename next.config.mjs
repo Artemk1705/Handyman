@@ -25,6 +25,28 @@ const nextConfig = {
         destination: 'https://hrtisevremodel.com/:path*',
         permanent: true,
       },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'hritsevremodel.com',
+          },
+        ],
+        destination: 'https://hrtisevremodel.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.hritsevremodel.com',
+          },
+        ],
+        destination: 'https://hrtisevremodel.com/:path*',
+        permanent: true,
+      },
     ];
   },
 };

@@ -23,11 +23,12 @@ export function AboutPageHero() {
               reliable service on every project.
             </p>
           </div>
-   <ContactButton
-  variant="navblur"
-  text="GET SCHEDULE"
-  href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start"
-/>
+          <ContactButton
+            type="estimate"
+            variant="navblur"
+            text="GET ESTIMATE"
+            href="/#estimate-form"
+          />
   
         </div>
       </div>

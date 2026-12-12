@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Contactmain } from "@/components/contactPageContent/contactmain";
+import { EstimateForm } from "@/components/ui/estimate-form";
 
 function Contact() {
   useEffect(() => {
@@ -11,6 +12,7 @@ function Contact() {
   }, []);
   return (
     <div className="contact">
+      <EstimateForm title="Contact Us for a Free Estimate" />
       <Contactmain />
     </div>
   );

@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/config/site";
+
 export const metadata = {
   title: "Privacy Policy | Hritsev Remodel",
   description: "Privacy Policy for Hritsev Remodel website and services.",
@@ -107,8 +109,8 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="text-2xl font-bold mb-4">8. Contact Information</h2>
-            <p>Hritsev Remodel</p>
-            <p>Phone: (562) 643-6373</p>
+            <p>{SITE_CONFIG.brandName}</p>
+            <p>Phone: {SITE_CONFIG.phoneDisplay}</p>
             <p>Email: artemhritsev@gmail.com</p>
             <p>Sarasota, Florida</p>
           </section>

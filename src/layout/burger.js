@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ContactButton } from "@/components/ui/contact-button";
 import { Button } from "@/components/ui/button";
+import { SITE_CONFIG } from "@/config/site";
 
 const Burger = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -51,8 +52,14 @@ const Burger = () => {
           <ContactButton
             type="call"
             variant="call"
-            text="CALL US (562) 643-6373"
-            href="tel:+15626436373"
+            text={`CALL US ${SITE_CONFIG.phoneDisplay}`}
+            href={SITE_CONFIG.phoneHref}
+          />
+          <ContactButton
+            type="estimate"
+            variant="blur"
+            text="GET ESTIMATE"
+            href="/#estimate-form"
           />
         </div>
       </div>

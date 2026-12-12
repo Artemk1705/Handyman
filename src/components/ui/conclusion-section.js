@@ -1,4 +1,7 @@
+"use client";
+
 import { Button } from "./button";
+import { SITE_CONFIG } from "@/config/site";
 
 export function ConclusionSection() {
   return (
@@ -52,9 +55,21 @@ export function ConclusionSection() {
         Remodel today and discover how professional renovation services can
         completely transform your home.
       </p>
-      <a href="sms:+15626436373">
-        <Button variant="navblur">GET SCHEDULE</Button>
-      </a>
+      <div className="flex flex-wrap gap-4 justify-center">
+        <a href="#estimate-form">
+          <Button variant="navblur">GET FREE ESTIMATE</Button>
+        </a>
+        <a
+          href={SITE_CONFIG.phoneHref}
+          onClick={() => {
+            window.gtag?.("event", "conversion", {
+              send_to: SITE_CONFIG.googleAdsCallConversion,
+            });
+          }}
+        >
+          <Button variant="navblur">CALL {SITE_CONFIG.phoneDisplay}</Button>
+        </a>
+      </div>
     </div>
   );
 }

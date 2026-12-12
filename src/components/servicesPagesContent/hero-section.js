@@ -11,7 +11,12 @@ export function HeroSection({ title, backgroundImage }) {
           {title}
         </h1>
 
-        <ContactButton type="sms" variant="navblur" text="GET ESTIMATE" />
+        <ContactButton
+          type="estimate"
+          variant="navblur"
+          text="GET ESTIMATE"
+          href="#estimate-form"
+        />
       </div>
     </div>
   );

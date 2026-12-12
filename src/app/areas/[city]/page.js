@@ -9,6 +9,7 @@ import { MainServices } from "@/components/ui/main-services";
 import { CITY_IMAGES } from "@/constants/service-cards-pictures";
 import { previewServices } from "@/data/preview-section/preview";
 import { CITIES_PAGES } from "@/constants/city-pages";
+import { EstimateForm } from "@/components/ui/estimate-form";
 
 export async function generateStaticParams() {
   return Object.keys(CITIES_PAGES)
@@ -16,8 +17,8 @@ export async function generateStaticParams() {
     .map((city) => ({ city }));
 }
 
-export default function CityPage({ params }) {
-  const { city } = params;
+export default async function CityPage({ params }) {
+  const { city } = await params;
   const cityContent = CITIES_PAGES[city];
 
   if (!cityContent) return notFound();
@@ -32,6 +33,7 @@ export default function CityPage({ params }) {
   return (
     <div className="city-page">
       <CityHeroSection title={title} backgroundImage={backgroundImage} />
+      <EstimateForm defaultCity={title} />
       <PreviewSection
         title={previewServices["areas"]?.title}
         text={previewServices["areas"]?.text}

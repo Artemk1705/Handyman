@@ -9,6 +9,7 @@ import { MainServices } from "@/components/ui/main-services";
 import { ConclusionSection } from "@/components/ui/conclusion-section";
 import { PreviewSection } from "@/components/ui/preview";
 import { previewServices } from "@/data/preview-section/preview";
+import { EstimateForm } from "@/components/ui/estimate-form";
 
 export async function generateStaticParams() {
   return Object.keys(SERVICES_PAGES).map((slug) => ({
@@ -33,6 +34,7 @@ export default async function ServicePage({ params }) {
   return (
     <>
       <HeroSection title={content.title} backgroundImage={backgroundImage} />
+      <EstimateForm defaultService={content.title} />
 
       <PreviewSection
         title={previewServices[slug]?.title}

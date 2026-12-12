@@ -1,6 +1,7 @@
 "use client";
 
 import { ContactButton } from "../ui/contact-button";
+import { SITE_CONFIG } from "@/config/site";
 
 export function MainPageHero() {
   return (
@@ -54,23 +55,30 @@ export function MainPageHero() {
             2xl:top-[27%]
           "
         >
-          <div className="mb-12 flex justify-center xl:justify-start w-full">
-   <ContactButton
-  variant="blur"
-  text="GET ESTIMATE"
-  href="https://app.squareup.com/appointments/book/xspfaqlejgzfs4/L0D1R51S05BGE/start"
-/>
+          <div className="mb-10 flex flex-wrap gap-4 justify-center xl:justify-start w-full">
+            <ContactButton
+              type="estimate"
+              variant="blur"
+              text="GET ESTIMATE"
+              href="#estimate-form"
+            />
+            <ContactButton
+              type="call"
+              variant="navblur"
+              text={`CALL ${SITE_CONFIG.phoneDisplay}`}
+              href={SITE_CONFIG.phoneHref}
+            />
           </div>
           <h1 className="font-header company-yellow text-6xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase text-shadow-lg">
             your local, trusted
             <br />
             remodeling
-            <br />&
+            <br />&amp;
             <br />
             renovation services
             <br />
             <br />
-            Licensed <br /> & <br /> Insured
+            Sarasota, FL
           </h1>
         </div>
       </div>
