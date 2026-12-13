@@ -109,6 +109,14 @@ const Burger = () => {
           </Link>
 
           <Link
+            href="/news"
+            onClick={closeBurger}
+            className="text-xl font-semibold hover:underline"
+          >
+            News
+          </Link>
+
+          <Link
             href="/contact"
             onClick={closeBurger}
             className="text-xl font-semibold hover:underline"

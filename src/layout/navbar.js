@@ -39,6 +39,11 @@ function Navbar() {
                 </Link>
               </li>
               <li className="main_bar">
+                <Link href="/news">
+                  <Button variant="bordersq">news</Button>
+                </Link>
+              </li>
+              <li className="main_bar">
                 <Link href="/contact">
                   <Button variant="bordersq">contact</Button>
                 </Link>

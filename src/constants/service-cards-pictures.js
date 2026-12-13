@@ -1,13 +1,23 @@
 export const CITY_IMAGES = {
-  "anna-maria": "/images/wash-pictures-cards/ariel-washington.webp",
-  bradenton: "/images/wash-pictures-cards/battle-ground-washington.webp",
-  clearwater: "/images/wash-pictures-cards/brush-prairie-washington.webp",
-  "longboat-key": "/images/wash-pictures-cards/kalama-washington.webp",
-  "north-port": "/images/wash-pictures-cards/kelso-washington.webp",
-  "saint-petersburg": "/images/wash-pictures-cards/camas-washington.webp",
-  "north-bonneville":
-    "/images/wash-pictures-cards/north-bonneville-washington.webp",
-  sarasota: "/images/wash-pictures-cards/ridgefield-washington.webp",
-  tampa: "/images/wash-pictures-cards/vancouver-washington.webp",
-  venice: "/images/wash-pictures-cards/washougal-washington.webp",
+  areas: "/images/tampa-sarasota-remodel-renovation-trim-drywall.webp",
+  "anna-maria":
+    "/images/hero-sections/tiling-sarasota-bathroom-remodel-flooring-tampa-renovation.webp",
+  bradenton:
+    "/images/hero-sections/cabinets-sarasota-painting-cabinets-tampa-installation.webp",
+  clearwater:
+    "/images/hero-sections/batrhoom-remodel-renovation-sarasota-tampa-remodel.webp",
+  "lakewood-ranch":
+    "/images/hero-sections/baseboards-sarasota-trim-moulding-tampa-installation-painting.webp",
+  "longboat-key":
+    "/images/hero-sections/closet-installation-remodel-renovation-sarasota-tampa.webp",
+  "north-port":
+    "/images/hero-sections/drywall-work-replacement-texture-mud-tampa-sarasota.webp",
+  "saint-petersburg":
+    "/images/hero-sections/painting-interier-renovation-remodel-sarasota-tampa-paint.webp",
+  sarasota:
+    "/images/hero-sections/kitchen-remodel-renovation-sarasota-cabinets-tampa.webp",
+  tampa:
+    "/images/hero-sections/flooring-sarasota-tampa-laminate-installation-tampa.webp",
+  venice:
+    "/images/hero-sections/doors-door-installation-sarasota-tampa-solidwood.webp",
 };

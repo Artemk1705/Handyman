@@ -46,7 +46,9 @@ export default async function CityPage({ params }) {
   if (!cityContent) return notFound();
 
   const { title, sections, conclusion } = cityContent;
-  const backgroundImage = CITY_IMAGES[city] || "/images/serv-back.webp";
+  const backgroundImage =
+    CITY_IMAGES[city] ||
+    "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
   const section1 = sections?.slice(0, 1);
   const section2 = sections?.slice(1, 2);

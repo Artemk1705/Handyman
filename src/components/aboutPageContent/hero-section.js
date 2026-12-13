@@ -2,7 +2,7 @@ import { ContactButton } from "@/components/ui/contact-button";
 
 export function AboutPageHero() {
   return (
-    <div className="relative w-screen h-[75vh] bg-[url('/images/air-quality.webp')] bg-cover bg-center flex items-center justify-center">
+    <div className="relative w-screen h-[75vh] bg-[url('/images/hero-sections/kitchen-remodel-renovation-sarasota-cabinets-tampa.webp')] bg-cover bg-center flex items-center justify-center">
       {/* Градиентный фон слева направо поверх изображения */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent z-10" />
 

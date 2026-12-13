@@ -143,7 +143,15 @@ const LOCAL_BUSINESS_JSON_LD = {
   sameAs: [
     "https://www.instagram.com/hritsevremodel",
     "https://www.linkedin.com/company/hritsev-bright-fix/",
+    "https://share.google/pZzH5CP5GkG48B9vH",
   ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "18",
+    bestRating: "5",
+    worstRating: "1",
+  },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Remodeling and Handyman Services",

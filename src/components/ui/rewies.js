@@ -1,169 +1,104 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Stars } from "@/components/mainPageContent/stars-container";
 import { reviews } from "@/data/reviews/review-data";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-
-gsap.registerPlugin(SplitText);
+import { SITE_CONFIG } from "@/config/site";
 
 export const ReviewBlock = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const textRef = useRef(null);
-  const nameRef = useRef(null);
-  const starsRef = useRef(null);
-
-  const animateIn = () => {
-    const textEl = textRef.current;
-    const nameEl = nameRef.current;
-    const starsEl = starsRef.current;
-
-    if (!textEl || !nameEl || !starsEl) return;
-
-    const splitText = new SplitText(textEl, {
-      type: "lines",
-      linesClass: "line",
-    });
-
-    gsap.set([nameEl, starsEl], {
-      yPercent: 100,
-      opacity: 0,
-    });
-
-    gsap.from(splitText.lines, {
-      yPercent: 100,
-      opacity: 0,
-      stagger: 0.1,
-      duration: 0.5,
-      ease: "power2.out",
-    });
-
-    gsap.to(nameEl, {
-      yPercent: 0,
-      opacity: 1,
-      duration: 0.5,
-      ease: "power2.out",
-      delay: 0.2,
-    });
-
-    gsap.to(starsEl, {
-      yPercent: 0,
-      opacity: 1,
-      duration: 0.5,
-      ease: "power2.out",
-      delay: 0.3,
-    });
-
-    return () => splitText.revert();
-  };
-
-  const animateOut = () => {
-    return new Promise((resolve) => {
-      const textEl = textRef.current;
-      const nameEl = nameRef.current;
-      const starsEl = starsRef.current;
-
-      if (!textEl || !nameEl || !starsEl) {
-        resolve();
-        return;
-      }
-
-      const splitText = new SplitText(textEl, {
-        type: "lines",
-        linesClass: "line",
-      });
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          splitText.revert();
-          resolve();
-        },
-      });
-
-      tl.to(splitText.lines, {
-        yPercent: -100,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.5,
-        ease: "power2.in",
-      });
-
-      tl.to(
-        nameEl,
-        {
-          yPercent: -100,
-          opacity: 0,
-          duration: 0.5,
-          ease: "power2.in",
-        },
-        "<"
-      );
-
-      tl.to(
-        starsEl,
-        {
-          yPercent: -100,
-          opacity: 0,
-          duration: 0.5,
-          ease: "power2.in",
-        },
-        "<"
-      );
-    });
-  };
 
   useEffect(() => {
-    const interval = setInterval(async () => {
-      await animateOut();
-
-      const nameEl = nameRef.current;
-      const starsEl = starsRef.current;
-
-      if (nameEl && starsEl) {
-        gsap.set([nameEl, starsEl], {
-          yPercent: 100,
-          opacity: 0,
-        });
-      }
-
-      setCurrentIndex((prevIndex) =>
-        prevIndex + 1 === reviews.length ? 0 : prevIndex + 1
-      );
-    }, 7500);
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1 === reviews.length ? 0 : prev + 1));
+    }, 8000);
 
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      animateIn();
-    });
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? reviews.length - 1 : prev - 1));
+  };
 
-    return () => cancelAnimationFrame(raf);
-  }, [currentIndex]);
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1 === reviews.length ? 0 : prev + 1));
+  };
 
   const currentReview = reviews[currentIndex];
 
   return (
-    <div className="block_reviews xl:w-screen company-blue-bg">
-      <div className="flex flex-col justify-center text-center items-center py-10 xl:py-25">
-        <div className="text-white pb-10">
-          <div className="uppercase font-bold">our reviews</div>
-          <h2 className="title-text-block">See why our customers trust us</h2>
+    <section className="block_reviews w-screen company-blue-bg py-14 sm:py-20 px-4">
+      <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
+        <div className="text-white mb-8">
+          <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            {SITE_CONFIG.googleRating} ★ Rated on Google ({SITE_CONFIG.googleReviewCount} Reviews)
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold uppercase">
+            See Why Our Customers Trust Us
+          </h2>
         </div>
-        <div className="text-center items-center flex flex-col justify-between bg-[#f9f9f958] px-5 py-10 rounded-[10px] xl:h-80 h-125 xl:w-80 w-screen min-w-[50vw] shadow-lg overflow-hidden transition-opacity duration-500 ease-in-out">
-          <div className="w-75" ref={starsRef}>
+
+        <div className="w-full bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-6 py-8 sm:px-10 sm:py-10 shadow-xl flex flex-col items-center justify-between min-h-[300px]">
+          <div className="w-40 mb-4">
             <Stars />
           </div>
-          <div ref={textRef} className="text-xl text-white leading-8">
-            {currentReview.text}
+
+          {currentReview.highlight ? (
+            <span className="text-xs uppercase tracking-wider font-bold text-[#f4a245] mb-3">
+              {currentReview.highlight}
+            </span>
+          ) : null}
+
+          <p className="text-base sm:text-xl text-white leading-relaxed max-w-3xl mb-6">
+            &ldquo;{currentReview.text}&rdquo;
+          </p>
+
+          <div className="text-[#f4a245] font-bold text-lg sm:text-xl">
+            — {currentReview.name}
           </div>
-          <div ref={nameRef} className="reviews_name">
-            {currentReview.name}
+
+          <div className="flex items-center gap-4 mt-6">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous review"
+              className="px-4 py-2 rounded-full border border-white/30 text-white text-sm font-bold hover:bg-white/10 transition cursor-pointer"
+            >
+              &larr; Prev
+            </button>
+            <span className="text-xs text-white/70 font-semibold">
+              {currentIndex + 1} / {reviews.length}
+            </span>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next review"
+              className="px-4 py-2 rounded-full border border-white/30 text-white text-sm font-bold hover:bg-white/10 transition cursor-pointer"
+            >
+              Next &rarr;
+            </button>
           </div>
         </div>
+
+        <div className="flex flex-wrap justify-center gap-3 mt-8">
+          <a
+            href={SITE_CONFIG.googleBusinessUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-xl company-yellow-bg company-blue-text font-bold uppercase text-xs sm:text-sm hover:opacity-95 transition"
+          >
+            Read All Google Reviews
+          </a>
+          <a
+            href={SITE_CONFIG.googleReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-xl border border-white text-white font-bold uppercase text-xs sm:text-sm hover:bg-white/10 transition"
+          >
+            Leave Us a Google Review
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

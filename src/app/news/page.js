@@ -1,77 +1,82 @@
 import Link from "next/link";
 import Image from "next/image";
+import { NEWS_POSTS } from "@/data/news/posts";
+import { EstimateForm } from "@/components/ui/estimate-form";
 
-export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "Home Remodeling Guides & Local Tips",
+  description:
+    "Practical remodeling, flooring, painting, drywall, kitchen, bathroom, and handyman guides for Florida homeowners across Tampa Bay, Sarasota, and Venice.",
+  alternates: {
+    canonical: "/news",
+  },
+};
 
-const baseURL = process.env.NEXT_PUBLIC_PROD_API ?? "http://localhost:8000";
-
-async function getPosts() {
-  try {
-    console.log("📡 Отправляем запрос на:", `${baseURL}/news`);
-    const res = await fetch(`${baseURL}/news`);
-    console.log("✅ Ответ получен (raw):", res);
-
-    if (!res.ok) {
-      console.error("❌ Сервер вернул ошибку:", res.status, res.statusText);
-      return [];
-    }
-
-    const data = await res.json();
-    console.log("📦 Полученные посты:", data);
-    return data;
-  } catch (error) {
-    console.error("💥 Ошибка при fetch:", error);
-    return [];
-  }
-}
-
-export default async function PostsPage() {
-  const posts = await getPosts();
-
+export default function PostsPage() {
   return (
-    <div className="w-screen p-10">
-      <h1 className="text-3xl text-center uppercase font-bold mb-5 text-neutral-900 py-10">
-        News
-      </h1>
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full max-w-7xl mx-auto">
-        {posts.map((post) => (
-          <div
-            key={post.id}
-            className="border rounded-md shadow-md bg-white shadow-xl w-full "
-          >
-            <Link href={`/news/${post.slug}`}>
-              <div className="flex justify-between items-center px-5 py-10">
-                <Image
-                  className="xl:w-2/5 w-24 flex-shrink-0"
-                  src="/images/navbar-logo.png"
-                  alt="Service"
-                  loading="lazy"
-                  width={700}
-                  height={500}
-                />
+    <main className="w-screen bg-neutral-100 company-blue-text">
+      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-16">
+        <div className="text-center mb-12">
+          <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Tampa Bay, Sarasota &amp; Venice Blog
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-bold uppercase mb-3">
+            Remodeling Tips &amp; Project Guides
+          </h1>
+          <p className="text-neutral-600 max-w-2xl mx-auto text-sm sm:text-base">
+            Helpful advice on flooring, drywall, painting, kitchen and bathroom
+            updates, and home repairs built for Florida homes.
+          </p>
+        </div>
 
-                <div className="pl-5">
-                  <h2 className="text-xl font-semibold text-neutral-900 uppercase pb-4">
-                    {post.title}
-                  </h2>
-
-                  <p className="text-gray-700">
-                    {post.preview_block?.type === "text" &&
-                      post.preview_block.content?.slice(0, 300)}
-
-                    {post.preview_block?.type === "text-image" &&
-                      post.preview_block.content?.text?.slice(0, 150)}
-
-                    {!post.preview_block && (
-                      <span className="italic text-gray-400">Нет превью</span>
-                    )}
-                  </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {NEWS_POSTS.map((post) => (
+            <article
+              key={post.slug}
+              className="bg-white rounded-2xl shadow-md border border-neutral-200 overflow-hidden flex flex-col hover:shadow-lg transition-shadow"
+            >
+              <Link href={`/news/${post.slug}`} className="block">
+                <div className="relative h-52 w-full bg-neutral-200">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover"
+                  />
+                  <span className="absolute top-3 left-3 company-yellow-bg company-blue-text text-xs font-bold uppercase px-2.5 py-1 rounded-full shadow">
+                    {post.category}
+                  </span>
                 </div>
+              </Link>
+
+              <div className="p-6 flex flex-col flex-1">
+                <div className="text-xs text-neutral-500 mb-2">
+                  {post.date} &middot; {post.readTime}
+                </div>
+                <h2 className="text-lg font-bold leading-snug mb-3 text-[#112e4d]">
+                  <Link
+                    href={`/news/${post.slug}`}
+                    className="hover:text-[#f4a245] transition-colors"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-5 flex-1">
+                  {post.excerpt}
+                </p>
+                <Link
+                  href={`/news/${post.slug}`}
+                  className="inline-flex items-center font-bold text-sm uppercase tracking-wide text-[#112e4d] hover:text-[#f4a245] transition-colors"
+                >
+                  Read Guide &rarr;
+                </Link>
               </div>
-            </Link>
-          </div>
-        ))}
-      </div>
-    </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <EstimateForm title="Need Help With Your Home Project?" />
+    </main>
   );
 }

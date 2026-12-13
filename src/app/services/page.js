@@ -19,7 +19,9 @@ export const metadata = {
 
 export default function ServicesMainPage() {
   const content = MAIN_SERVICE_PAGE;
-  const backgroundImage = HERO_IMAGES["services"] || "/images/serv-back.webp";
+  const backgroundImage =
+    HERO_IMAGES["services"] ||
+    "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
   const section1 = content.sections?.slice(0, 2);
   const section2 = content.sections?.slice(2, 4);

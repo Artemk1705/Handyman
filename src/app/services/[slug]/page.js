@@ -51,7 +51,9 @@ export default async function ServicePage({ params }) {
   if (!content) return notFound();
 
   const backgroundImage =
-    content.backgroundImage || HERO_IMAGES[slug] || "/images/serv-back.webp";
+    content.backgroundImage ||
+    HERO_IMAGES[slug] ||
+    "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
   const section1 = content.sections?.slice(0, 2);
   const section2 = content.sections?.slice(2, 4);

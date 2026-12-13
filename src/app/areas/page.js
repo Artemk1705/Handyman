@@ -38,11 +38,15 @@ export default function AreasPage() {
     return {
       name: city,
       slug,
-      image: CITY_IMAGES[slug] || "/images/serv-back.webp",
+      image:
+        CITY_IMAGES[slug] ||
+        "/images/hero-sections/general-sarasota-renovation-tampa.webp",
     };
   });
 
-  const backgroundImage = CITY_IMAGES["areas"] || "/images/serv-back.webp";
+  const backgroundImage =
+    CITY_IMAGES["areas"] ||
+    "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
   return (
     <div className="service-page">

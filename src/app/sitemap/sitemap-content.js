@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { SERVICES_PAGES } from "@/constants/services-pages";
 import { footerAreas } from "@/data/cities/city-service";
+import { NEWS_POSTS } from "@/data/news/posts";
 import { SITE_CONFIG } from "@/config/site";
 
 const MAIN_PAGES = [
   { href: "/", label: "Home" },
   { href: "/services", label: "All Services" },
   { href: "/areas", label: "Service Areas" },
+  { href: "/news", label: "Remodeling Guides & Blog" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact & Free Estimate" },
   { href: "/schedule", label: "Schedule an Estimate" },
@@ -95,6 +97,24 @@ export function SitemapContent() {
             </ul>
           </section>
         </div>
+
+        <section className="mt-6 bg-white rounded-2xl shadow-md border border-neutral-200 p-6">
+          <h2 className="text-lg font-bold uppercase pb-3 mb-4 border-b-2 border-[#f4a245]">
+            Remodeling Guides &amp; Articles
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {NEWS_POSTS.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={`/news/${post.slug}`}
+                  className="text-sm sm:text-base text-[#112e4d] hover:text-[#f4a245] hover:underline transition-colors"
+                >
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="mt-10 bg-[#112e4d] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
           <div className="text-center sm:text-left">

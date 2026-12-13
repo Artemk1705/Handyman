@@ -1,102 +1,175 @@
-import { AreasService } from "@/components/ui/areas-block";
-import { FormContact } from "@/components/ui/contact-form";
-import { MainServices } from "@/components/ui/main-services";
-import { ReviewBlock } from "@/components/ui/rewies";
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { NEWS_POSTS, getPostBySlug } from "@/data/news/posts";
+import { EstimateForm } from "@/components/ui/estimate-form";
+import { SITE_CONFIG } from "@/config/site";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  return NEWS_POSTS.map((post) => ({ slug: post.slug }));
+}
 
-const baseURL = process.env.NEXT_PUBLIC_PROD_API ?? "http://localhost:8000";
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) return {};
 
-// 👇 Функция получения поста по slug
-async function getPost(slug) {
-  try {
-    const res = await fetch(`${baseURL}/news/slug/${slug}`);
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (err) {
-    console.error("Ошибка загрузки поста:", err.message);
-    return null;
-  }
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: {
+      canonical: `/news/${post.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: `${post.title} | Hritsev Remodel`,
+      description: post.excerpt,
+      url: `/news/${post.slug}`,
+      images: [{ url: post.image, alt: post.title }],
+    },
+  };
 }
 
 export default async function PostPage({ params }) {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
 
-  if (!post) {
-    return (
-      <div className="p-10 text-center text-red-600 text-xl">
-        Пост не найден (404)
-      </div>
-    );
-  }
+  if (!post) return notFound();
 
-  // ✅ Компоненты, которые будем вставлять каждые 2 блока
-  const insertComponents = [
-    <MainServices key="main" />,
-    <FormContact key="form" />,
-    <ReviewBlock key="review" />,
-  ];
+  const relatedPosts = NEWS_POSTS.filter((p) => p.slug !== post.slug).slice(
+    0,
+    3
+  );
 
-  const contentWithComponents = [];
-
-  post.content.forEach((block, index) => {
-    let renderedBlock = null;
-
-    if (block.type === "text") {
-      renderedBlock = (
-        <div key={`block-${index}`} className="mb-6 p-10">
-          <h2 className="text-2xl font-bold mb-2">{block.content.heading}</h2>
-          <p className="text-lg">{block.content.text}</p>
-        </div>
-      );
-    } else if (block.type === "image") {
-      renderedBlock = (
-        <img
-          key={`block-${index}`}
-          src={block.content}
-          alt={`img-${index}`}
-          className="rounded w-full"
-        />
-      );
-    } else if (block.type === "text-image") {
-      renderedBlock = (
-        <div
-          key={`block-${index}`}
-          className="flex flex-col md:flex-row gap-4 px-4 py-6"
-        >
-          <div className="w-full md:w-1/2">{block.content.text}</div>
-          <div className="w-full md:w-1/2">
-            <img
-              src={block.content.image}
-              alt={`img-${index}`}
-              className="rounded w-full"
-            />
-          </div>
-        </div>
-      );
-    } else if (block.type === "split") {
-      renderedBlock = (
-        <div key={`block-${index}`} className="flex gap-4 px-4 py-6">
-          <div className="w-1/2">{block.content[0]}</div>
-          <div className="w-1/2">{block.content[1]}</div>
-        </div>
-      );
-    }
-
-    contentWithComponents.push(renderedBlock);
-
-    if ((index + 1) % 2 === 0 && insertComponents.length > 0) {
-      const nextComponent = insertComponents.shift();
-      if (nextComponent) contentWithComponents.push(nextComponent);
-    }
-  });
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: `https://hrtisevremodel.com${post.image}`,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.legalName,
+      url: "https://hrtisevremodel.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.brandName,
+      logo: {
+        "@type": "ImageObject",
+        url: "https://hrtisevremodel.com/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp",
+      },
+    },
+    mainEntityOfPage: `https://hrtisevremodel.com/news/${post.slug}`,
+  };
 
   return (
-    <div className="w-screen mx-auto">
-      <h1 className="text-4xl text-neutral-900 font-bold text-center mb-10">
-        {post.title}
-      </h1>
-      {contentWithComponents}
-    </div>
+    <main className="w-screen bg-neutral-100 company-blue-text">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+
+      <article className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
+        <div className="mb-6">
+          <Link
+            href="/news"
+            className="text-sm font-semibold text-[#112e4d] hover:text-[#f4a245] hover:underline"
+          >
+            &larr; Back to All Guides
+          </Link>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-lg border border-neutral-200 overflow-hidden">
+          <div className="relative h-64 sm:h-96 w-full bg-neutral-200">
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <div className="p-6 sm:p-10">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold mb-4">
+              <span className="company-yellow-bg company-blue-text uppercase px-3 py-1 rounded-full">
+                {post.category}
+              </span>
+              <span className="text-neutral-500">
+                {post.date} &middot; {post.readTime}
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-4xl font-bold leading-tight mb-6 text-[#112e4d]">
+              {post.title}
+            </h1>
+
+            <p className="text-base sm:text-lg text-neutral-700 leading-relaxed mb-8 pb-6 border-b border-neutral-200">
+              {post.excerpt}
+            </p>
+
+            <div className="space-y-8">
+              {post.sections.map((section, idx) => (
+                <section key={idx}>
+                  <h2 className="text-xl sm:text-2xl font-bold mb-3 text-[#112e4d]">
+                    {section.heading}
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed text-base">
+                    {section.text}
+                  </p>
+                </section>
+              ))}
+            </div>
+
+            <div className="mt-10 p-6 rounded-xl bg-neutral-100 border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 className="font-bold text-lg text-[#112e4d] mb-1">
+                  Looking for {post.serviceName} in Florida?
+                </h3>
+                <p className="text-sm text-neutral-600">
+                  Serving Tampa, St. Petersburg, Clearwater, Bradenton,
+                  Sarasota &amp; Venice.
+                </p>
+              </div>
+              <Link
+                href={`/services/${post.serviceSlug}`}
+                className="px-5 py-3 rounded-xl company-blue-bg text-white font-bold uppercase text-xs sm:text-sm whitespace-nowrap hover:opacity-95 transition"
+              >
+                View Service Page
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12">
+          <h2 className="text-xl font-bold uppercase mb-5 text-[#112e4d]">
+            More Home Improvement Guides
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {relatedPosts.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/news/${rel.slug}`}
+                className="bg-white rounded-xl border border-neutral-200 p-5 shadow-sm hover:shadow-md transition"
+              >
+                <span className="text-xs font-bold uppercase text-[#f4a245]">
+                  {rel.category}
+                </span>
+                <h3 className="font-bold text-sm text-[#112e4d] mt-1 leading-snug">
+                  {rel.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <EstimateForm
+        defaultService={post.serviceName}
+        title="Get Your Free Estimate"
+      />
+    </main>
   );
 }
