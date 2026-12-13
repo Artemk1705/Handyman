@@ -111,14 +111,6 @@ export function EstimateForm({
         );
       }
 
-      let navigated = false;
-      const goToThankYou = () => {
-        if (!navigated) {
-          navigated = true;
-          router.push("/thank-you");
-        }
-      };
-
       window.gtag?.("event", "generate_lead", {
         event_category: "estimate_form",
         event_label: formData.service || "general",
@@ -128,19 +120,7 @@ export function EstimateForm({
         type: "customer_action",
       });
 
-      if (
-        SITE_CONFIG.googleAdsFormConversion &&
-        typeof window.gtag === "function"
-      ) {
-        window.gtag("event", "conversion", {
-          send_to: SITE_CONFIG.googleAdsFormConversion,
-          event_callback: goToThankYou,
-          event_timeout: 1000,
-        });
-        setTimeout(goToThankYou, 1000);
-      } else {
-        goToThankYou();
-      }
+      router.push("/thank-you");
     } catch (err) {
       setErrorMessage(
         err?.message ||

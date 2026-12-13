@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
+import { ThankYouConversion } from "@/components/ui/thank-you-conversion";
 
 export const metadata = {
   title: "Thank You | Hritsev Remodel",
@@ -9,6 +10,7 @@ export const metadata = {
 export default function ThankYouPage() {
   return (
     <main className="w-screen min-h-[65vh] flex items-center justify-center bg-neutral-100 px-4 py-16">
+      <ThankYouConversion />
       <div className="max-w-xl w-full bg-white rounded-2xl shadow-xl border border-neutral-200 p-8 sm:p-10 text-center company-blue-text">
         <div className="w-16 h-16 mx-auto mb-5 rounded-full company-yellow-bg flex items-center justify-center text-3xl font-bold">
           ✓
