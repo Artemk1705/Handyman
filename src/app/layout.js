@@ -54,7 +54,7 @@ export const metadata = {
     title:
       "Hritsev Remodel | Home Remodeling & Handyman Services in Tampa Bay, Sarasota & Venice, FL",
     description:
-      "Licensed & insured local remodelers and handyman pros serving Tampa, St. Petersburg, Clearwater, Bradenton, Sarasota & Venice, FL. Request a free estimate today.",
+      "Registered & insured local remodelers and handyman pros serving Tampa, St. Petersburg, Clearwater, Bradenton, Sarasota & Venice, FL. Request a free estimate today.",
     images: [
       {
         url: "/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp",

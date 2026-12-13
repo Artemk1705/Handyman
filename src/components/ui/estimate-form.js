@@ -90,6 +90,26 @@ export function EstimateForm({
       setErrorMessage("Please enter a valid phone number.");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+    if (!formData.city.trim()) {
+      setErrorMessage("Please enter your city or area.");
+      return;
+    }
+    if (!formData.service.trim()) {
+      setErrorMessage("Please select the service you need.");
+      return;
+    }
+    if (!formData.preferredDate.trim()) {
+      setErrorMessage("Please choose a preferred estimate date.");
+      return;
+    }
+    if (!formData.preferredTime.trim()) {
+      setErrorMessage("Please choose a preferred time window.");
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -215,12 +235,13 @@ export function EstimateForm({
                 htmlFor="est-email"
                 className="block text-sm font-semibold mb-1"
               >
-                Email (optional)
+                Email *
               </label>
               <input
                 id="est-email"
                 name="email"
                 type="email"
+                required
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
@@ -233,12 +254,13 @@ export function EstimateForm({
                 htmlFor="est-city"
                 className="block text-sm font-semibold mb-1"
               >
-                City / Area
+                City / Area *
               </label>
               <input
                 id="est-city"
                 name="city"
                 type="text"
+                required
                 list="sarasota-areas-list"
                 value={formData.city}
                 onChange={handleChange}
@@ -258,11 +280,12 @@ export function EstimateForm({
               htmlFor="est-service"
               className="block text-sm font-semibold mb-1"
             >
-              Service Needed
+              Service Needed *
             </label>
             <select
               id="est-service"
               name="service"
+              required
               value={formData.service}
               onChange={handleChange}
               className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
@@ -281,12 +304,13 @@ export function EstimateForm({
                 htmlFor="est-date"
                 className="block text-sm font-semibold mb-1"
               >
-                Preferred Estimate Date (optional)
+                Preferred Estimate Date *
               </label>
               <input
                 id="est-date"
                 name="preferredDate"
                 type="date"
+                required
                 min={minDate}
                 value={formData.preferredDate}
                 onChange={handleChange}
@@ -300,11 +324,12 @@ export function EstimateForm({
                 htmlFor="est-time"
                 className="block text-sm font-semibold mb-1"
               >
-                Preferred Time Window
+                Preferred Time Window *
               </label>
               <select
                 id="est-time"
                 name="preferredTime"
+                required
                 value={formData.preferredTime}
                 onChange={handleChange}
                 className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"

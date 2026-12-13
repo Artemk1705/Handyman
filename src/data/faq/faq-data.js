@@ -15,9 +15,9 @@ export const HOME_FAQS = [
       "Yes. Whether you need drywall patching, door replacement, baseboards, interior painting, flooring installation, or a full kitchen or bathroom update, our team handles projects of all sizes with the same attention to detail.",
   },
   {
-    question: "Are you licensed and insured in Florida?",
+    question: "Is Hritsev Remodel registered and insured in Florida?",
     answer:
-      "Yes, Hritsev Remodel LLC is licensed and insured. We protect your floors and furniture, keep job sites clean, and stand behind the quality of our workmanship.",
+      "Yes, Hritsev Remodel LLC is a registered Florida business and carries business insurance. We protect your floors and furniture, keep job sites clean, and stand behind the quality of our workmanship.",
   },
   {
     question: "How soon can you schedule an estimate and start work?",
