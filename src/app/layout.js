@@ -86,6 +86,14 @@ export const metadata = {
   manifest: "/site.webmanifest",
 };
 
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Hritsev Remodel",
+  alternateName: ["Hritsev Remodel LLC", "hrtisevremodel.com"],
+  url: "https://hrtisevremodel.com/",
+};
+
 const LOCAL_BUSINESS_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -214,6 +222,13 @@ export default function RootLayout({ children }) {
             gtag('config', 'AW-18199502292');
           `}
         </Script>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(WEBSITE_JSON_LD),
+          }}
+        />
 
         <script
           type="application/ld+json"
