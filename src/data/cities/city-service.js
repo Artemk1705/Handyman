@@ -5,7 +5,7 @@ export const footerAreas = [
   { name: "Lakewood Ranch", slug: "lakewood-ranch" },
   { name: "Longboat Key", slug: "longboat-key" },
   { name: "North Port", slug: "north-port" },
-  { name: "Saint Petersbrug", slug: "saint-petersburg" },
+  { name: "St. Petersburg", slug: "saint-petersburg" },
   { name: "Sarasota", slug: "sarasota" },
   { name: "Tampa", slug: "tampa" },
   { name: "Venice", slug: "venice" },

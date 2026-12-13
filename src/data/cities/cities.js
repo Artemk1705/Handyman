@@ -1,3 +1,24 @@
+function buildCityContent(cityName, areaDetails) {
+  return {
+    title: cityName,
+    sections: [
+      {
+        title: `Remodeling & Handyman Services in ${cityName}, FL`,
+        text: `Hritsev Remodel provides reliable home remodeling, renovation, and handyman services for homeowners in ${cityName}. ${areaDetails}`,
+      },
+      {
+        title: `Painting, Drywall, Flooring & Kitchen/Bath Updates in ${cityName}`,
+        text: `Whether you need seamless drywall repair and texture matching, crisp interior or exterior painting, LVP or tile flooring installation, custom cabinets, doors, baseboards, or a kitchen and bathroom refresh, our local team handles every detail with clean workmanship.`,
+      },
+      {
+        title: `Why ${cityName} Homeowners Choose Hritsev Remodel`,
+        text: `We focus on clear communication, punctual scheduling, clean job sites, and durable finishes built for Florida homes. Request a fast, no-obligation estimate online or call (941) 312-1090 to discuss your project in ${cityName}.`,
+      },
+    ],
+    conclusion: `Hritsev Remodel proudly serves ${cityName}, FL with professional remodeling, renovation, and handyman services designed to improve comfort, style, and long-term home value.`,
+  };
+}
+
 export const AREAS_SERVICES_CONTENT = {
   title: "Our Service Zones",
   sections: [
@@ -7,6 +28,7 @@ export const AREAS_SERVICES_CONTENT = {
         "Anna Maria",
         "Bradenton",
         "Clearwater",
+        "Lakewood Ranch",
         "Longboat Key",
         "North Port",
         "Saint Petersburg",
@@ -17,38 +39,81 @@ export const AREAS_SERVICES_CONTENT = {
     },
     {
       title: "All-in-One Remodeling and Renovation Services",
-      text: `From drywall repairs and flooring installation to kitchen remodels and custom carpentry, we provide complete home improvement services designed to improve comfort, functionality, and appearance throughout your property.`,
+      text: "From drywall repairs and flooring installation to kitchen remodels, interior painting, and custom carpentry, we provide complete home improvement services designed to improve comfort, functionality, and appearance throughout your property.",
     },
     {
       title: "Trusted for Quality Craftsmanship and Clean Results",
-      text: `We’ve built a reputation for dependable service, honest communication, and professional workmanship. Every project is completed with attention to detail, clean finishing work, and long-lasting quality homeowners can trust.`,
+      text: "We have built a reputation for dependable service, honest communication, and professional workmanship. Every project is completed with attention to detail, clean finishing work, and long-lasting quality homeowners can trust.",
     },
     {
-      title: "Your Local Remodeling and Home Improvement Team",
-      text: `Hritsev Remodel proudly provides remodeling and renovation services throughout Sarasota and surrounding areas. From painting and drywall to bathrooms, kitchens, trim, and flooring, we help homeowners transform their spaces with reliable craftsmanship and modern results.`,
+      title: "Your Local Remodeling Team From Tampa Bay to Venice",
+      text: "Hritsev Remodel proudly provides remodeling, renovation, and handyman services across Tampa, St. Petersburg, Clearwater, Bradenton, Lakewood Ranch, Sarasota, Venice, and surrounding Gulf Coast communities.",
     },
   ],
   conclusion:
-    "Hritsev Remodel proudly serves Sarasota and nearby areas with professional remodeling and renovation services designed to improve comfort, style, and long-term home value.",
+    "Hritsev Remodel proudly serves Tampa Bay, Sarasota, and Venice with professional remodeling and handyman services designed to improve comfort, style, and long-term home value.",
 };
 
-export const ANNA_MARIA_CONTENT = {
-  title: "Anna Maria",
-  sections: [
-    {
-      title: "Remodeling Services in Anna Maria",
-      text: "Hritsev Remodel provides professional remodeling and renovation services for homeowners in Anna Maria. From painting and drywall to flooring, trim, cabinets, and home improvements, we help create clean, functional, and modern living spaces.",
-    },
-    {
-      title: "Quality Craftsmanship for Local Homes",
-      text: "We focus on reliable service, detailed preparation, and clean workmanship throughout every project. Whether you are updating one room or improving several areas of your home, our goal is to deliver durable results with a polished finish.",
-    },
-  ],
-  conclusion:
-    "Hritsev Remodel proudly serves Anna Maria with professional remodeling and renovation services designed to improve comfort, style, and long-term home value.",
-};
+export const ANNA_MARIA_CONTENT = buildCityContent(
+  "Anna Maria",
+  "From coastal home maintenance and interior painting to drywall, trim, flooring, and cabinet updates, we help keep Anna Maria Island properties modern, clean, and well cared for."
+);
+
+export const BRADENTON_CONTENT = buildCityContent(
+  "Bradenton",
+  "From general handyman repairs and interior painting to full flooring, drywall, and kitchen or bathroom updates, we help Bradenton homeowners upgrade their spaces on schedule."
+);
+
+export const CLEARWATER_CONTENT = buildCityContent(
+  "Clearwater",
+  "We help Clearwater homeowners tackle everything from drywall patching and interior/exterior painting to tile flooring, door replacement, and room renovations."
+);
+
+export const LAKEWOOD_RANCH_CONTENT = buildCityContent(
+  "Lakewood Ranch",
+  "From custom trim, crown molding, and closet upgrades to cabinet painting, flooring installation, and kitchen or bathroom remodels, we deliver clean finishes for Lakewood Ranch homes."
+);
+
+export const LONGBOAT_KEY_CONTENT = buildCityContent(
+  "Longboat Key",
+  "We provide detail-oriented interior remodeling, painting, finish carpentry, flooring, and handyman care tailored to residences and condos across Longboat Key."
+);
+
+export const NORTH_PORT_CONTENT = buildCityContent(
+  "North Port",
+  "From drywall and texture repairs to laminate/LVP flooring, interior painting, door installs, and general home improvements, we serve homeowners throughout North Port."
+);
+
+export const SAINT_PETERSBURG_CONTENT = buildCityContent(
+  "St. Petersburg",
+  "From bungalow updates and finish carpentry to drywall repair, flooring installation, painting, and kitchen or bath renovations, our team serves neighborhoods across St. Petersburg."
+);
+
+export const SARASOTA_CONTENT = buildCityContent(
+  "Sarasota",
+  "Based in Sarasota, we offer fast callbacks and dependable craftsmanship for handyman repairs, painting, drywall, flooring, cabinets, doors, trim, and kitchen or bathroom remodeling."
+);
+
+export const TAMPA_CONTENT = buildCityContent(
+  "Tampa",
+  "We serve Tampa homeowners with reliable home remodeling, interior and exterior painting, drywall repair, flooring installation, cabinetry, and finish carpentry."
+);
+
+export const VENICE_CONTENT = buildCityContent(
+  "Venice",
+  "From baseboards, doors, and painting to flooring, drywall repair, and bathroom or kitchen updates, we provide clean, dependable remodeling services across Venice."
+);
 
 export const CITIES_PAGES = {
   areas: AREAS_SERVICES_CONTENT,
   "anna-maria": ANNA_MARIA_CONTENT,
+  bradenton: BRADENTON_CONTENT,
+  clearwater: CLEARWATER_CONTENT,
+  "lakewood-ranch": LAKEWOOD_RANCH_CONTENT,
+  "longboat-key": LONGBOAT_KEY_CONTENT,
+  "north-port": NORTH_PORT_CONTENT,
+  "saint-petersburg": SAINT_PETERSBURG_CONTENT,
+  sarasota: SARASOTA_CONTENT,
+  tampa: TAMPA_CONTENT,
+  venice: VENICE_CONTENT,
 };

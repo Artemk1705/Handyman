@@ -11,7 +11,7 @@ export function RightFootbar() {
         <div className="city_content">
           {footerAreas.map((city, index) => (
             <span key={city.slug}>
-              <Link href={city.slug === "anna-maria" ? "/areas/anna-maria" : "/areas"}>
+              <Link href={`/areas/${city.slug}`}>
                 <span className="footer_city leading-7">{city.name}</span>
               </Link>
               {index < footerAreas.length - 1 ? " | " : ""}

@@ -1,20 +1,5 @@
 import Link from "next/link";
-
-const floridaAreas = [
-  "Anna Maria",
-  "Bradenton",
-  "Clearwater",
-  "Longboat Key",
-  "North Port",
-  "Saint Petersburg",
-  "Sarasota",
-  "Tampa",
-  "Venice",
-];
-
-function slugify(text) {
-  return text.toLowerCase().replace(/\s+/g, "-");
-}
+import { footerAreas } from "@/data/cities/city-service";
 
 export function AreasService() {
   return (
@@ -28,15 +13,11 @@ export function AreasService() {
         <h2 className="text-yellow-400 uppercase text-2xl">Florida</h2>
 
         <div className="cities_content text-center">
-          {floridaAreas.map((area) => {
-            const slug = slugify(area);
-
-            return (
-              <Link href={`/areas/${slug}`} key={slug}>
-                {area}
-              </Link>
-            );
-          })}
+          {footerAreas.map((area) => (
+            <Link href={`/areas/${area.slug}`} key={area.slug}>
+              {area.name}
+            </Link>
+          ))}
         </div>
       </div>
     </div>

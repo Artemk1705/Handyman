@@ -17,6 +17,28 @@ export async function generateStaticParams() {
     .map((city) => ({ city }));
 }
 
+export async function generateMetadata({ params }) {
+  const { city } = await params;
+  const cityContent = CITIES_PAGES[city];
+  if (!cityContent) return {};
+
+  const cityName = cityContent.title;
+  const description = `Trusted home remodeling, renovation, and handyman services in ${cityName}, FL. Painting, drywall, flooring, kitchen & bath remodels, cabinets & carpentry. Free estimates: (941) 312-1090.`;
+
+  return {
+    title: `Remodeling & Handyman Services in ${cityName}, FL`,
+    description,
+    alternates: {
+      canonical: `/areas/${city}`,
+    },
+    openGraph: {
+      title: `Remodeling & Handyman Services in ${cityName}, FL | Hritsev Remodel`,
+      description,
+      url: `/areas/${city}`,
+    },
+  };
+}
+
 export default async function CityPage({ params }) {
   const { city } = await params;
   const cityContent = CITIES_PAGES[city];
@@ -35,8 +57,8 @@ export default async function CityPage({ params }) {
       <CityHeroSection title={title} backgroundImage={backgroundImage} />
       <EstimateForm defaultCity={title} />
       <PreviewSection
-        title={previewServices["areas"]?.title}
-        text={previewServices["areas"]?.text}
+        title={previewServices[city]?.title || previewServices["areas"]?.title}
+        text={previewServices[city]?.text || previewServices["areas"]?.text}
       />
       <MainServices />
       <SectionList sections={section1} />

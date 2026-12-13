@@ -3,8 +3,12 @@ import { SITE_CONFIG } from "@/config/site";
 import { ThankYouConversion } from "@/components/ui/thank-you-conversion";
 
 export const metadata = {
-  title: "Thank You | Hritsev Remodel",
-  description: "We received your free estimate request in Sarasota, FL.",
+  title: "Thank You",
+  description: "We received your free estimate request.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function ThankYouPage() {

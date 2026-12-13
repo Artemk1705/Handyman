@@ -1,8 +1,11 @@
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata = {
-  title: "Privacy Policy | Hritsev Remodel",
+  title: "Privacy Policy",
   description: "Privacy Policy for Hritsev Remodel website and services.",
+  alternates: {
+    canonical: "/policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

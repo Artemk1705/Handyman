@@ -10,6 +10,15 @@ import { MainServices } from "@/components/ui/main-services";
 import { ConclusionSection } from "@/components/ui/conclusion-section";
 import { AREAS_SERVICES_CONTENT } from "@/data/cities/cities";
 
+export const metadata = {
+  title: "Service Areas | Tampa, St. Petersburg, Bradenton, Sarasota & Venice, FL",
+  description:
+    "Hritsev Remodel serves homeowners across Tampa Bay, St. Petersburg, Clearwater, Bradenton, Lakewood Ranch, Sarasota, Longboat Key, Anna Maria, Venice & North Port, FL.",
+  alternates: {
+    canonical: "/areas",
+  },
+};
+
 export default function AreasPage() {
   const content = AREAS_SERVICES_CONTENT;
 

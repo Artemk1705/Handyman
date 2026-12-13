@@ -35,9 +35,45 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Hritsev Remodel",
+  metadataBase: new URL("https://hrtisevremodel.com"),
+  title: {
+    default:
+      "Hritsev Remodel | Home Remodeling & Handyman Services in Tampa Bay, Sarasota & Venice, FL",
+    template: "%s | Hritsev Remodel",
+  },
   description:
-    "Professional remodeling and renovation services in Sarasota, FL",
+    "Trusted home remodeling, renovation, and handyman services from Tampa & St. Petersburg to Bradenton, Sarasota & Venice, FL. Painting, drywall, flooring, kitchen & bath remodels, cabinets & carpentry. Free estimates: (941) 312-1090.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://hrtisevremodel.com",
+    siteName: "Hritsev Remodel",
+    title:
+      "Hritsev Remodel | Home Remodeling & Handyman Services in Tampa Bay, Sarasota & Venice, FL",
+    description:
+      "Licensed & insured local remodelers and handyman pros serving Tampa, St. Petersburg, Clearwater, Bradenton, Sarasota & Venice, FL. Request a free estimate today.",
+    images: [
+      {
+        url: "/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp",
+        width: 512,
+        height: 512,
+        alt: "Hritsev Remodel LLC",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "Hritsev Remodel | Remodeling & Handyman Services",
+    description:
+      "Home remodeling, painting, drywall, flooring, kitchen & bath updates from Tampa Bay to Sarasota & Venice, FL.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 
   icons: {
     icon: [
@@ -48,6 +84,79 @@ export const metadata = {
   },
 
   manifest: "/site.webmanifest",
+};
+
+const LOCAL_BUSINESS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Hritsev Remodel",
+  legalName: "Hritsev Remodel LLC",
+  url: "https://hrtisevremodel.com",
+  logo: "https://hrtisevremodel.com/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp",
+  telephone: "+1-941-312-1090",
+  email: "artemhritsev@gmail.com",
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Sarasota",
+    addressRegion: "FL",
+    postalCode: "34243",
+    addressCountry: "US",
+  },
+  areaServed: [
+    "Tampa, FL",
+    "St. Petersburg, FL",
+    "Clearwater, FL",
+    "Brandon, FL",
+    "Riverview, FL",
+    "Apollo Beach, FL",
+    "Ruskin, FL",
+    "Sun City Center, FL",
+    "Bradenton, FL",
+    "Lakewood Ranch, FL",
+    "Palmetto, FL",
+    "Ellenton, FL",
+    "Anna Maria, FL",
+    "Longboat Key, FL",
+    "Sarasota, FL",
+    "Siesta Key, FL",
+    "Osprey, FL",
+    "Nokomis, FL",
+    "Venice, FL",
+    "North Port, FL",
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "08:00",
+      closes: "20:00",
+    },
+  ],
+  sameAs: [
+    "https://www.instagram.com/hritsevremodel",
+    "https://www.linkedin.com/company/hritsev-bright-fix/",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Remodeling and Handyman Services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Handyman & General Home Repairs" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Interior & Exterior Painting" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Drywall & Texture Repair" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Flooring & Tile Installation" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Kitchen & Bathroom Remodeling" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cabinet Installation & Painting" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Doors, Trim, Baseboards & Finish Carpentry" } },
+    ],
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -97,6 +206,13 @@ export default function RootLayout({ children }) {
             gtag('config', 'AW-18199502292');
           `}
         </Script>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD),
+          }}
+        />
 
         <Navbar />
         {children}

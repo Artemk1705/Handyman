@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect } from "react";
 import { previewData } from "@/data/preview-section/preview";
 import { gsap } from "gsap";

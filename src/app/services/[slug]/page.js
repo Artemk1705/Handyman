@@ -17,6 +17,30 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const content = SERVICES_PAGES[slug];
+  if (!content) return {};
+
+  const serviceTitle = content.title || "Home Remodeling";
+  const description =
+    previewServices[slug]?.text?.replace(/\s+/g, " ").trim().slice(0, 155) ||
+    `Professional ${serviceTitle.toLowerCase()} in Tampa, St. Petersburg, Bradenton, Sarasota & Venice, FL. Request a free estimate from Hritsev Remodel.`;
+
+  return {
+    title: `${serviceTitle} in Tampa Bay, Sarasota & Venice, FL`,
+    description,
+    alternates: {
+      canonical: `/services/${slug}`,
+    },
+    openGraph: {
+      title: `${serviceTitle} | Hritsev Remodel`,
+      description,
+      url: `/services/${slug}`,
+    },
+  };
+}
+
 export default async function ServicePage({ params }) {
   const { slug } = await params;
 

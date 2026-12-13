@@ -1,7 +1,7 @@
 export const previewData = {
   mainPreview: {
     title: "Welcome to Hritsev Remodel",
-    text: `Professional remodeling and renovation services in Sarasota and surrounding areas. We specialize in kitchen remodels, bathroom renovations, flooring, drywall, painting, trim work, doors, and complete interior improvements.
+    text: `Professional remodeling, renovation, and handyman services from Tampa & St. Petersburg to Bradenton, Sarasota & Venice. We specialize in kitchen remodels, bathroom renovations, flooring, drywall, painting, trim work, doors, and complete interior improvements.
 
 Our goal is simple: provide quality craftsmanship, reliable service, and beautiful results that improve the comfort, appearance, and value of your home.`,
   },
@@ -14,10 +14,10 @@ Our goal is simple: provide quality craftsmanship, reliable service, and beautif
 
 export const previewServices = {
   services: {
-    title: "Complete remodeling and renovation services",
-    text: `From roof cleaning and painting to furniture assembly and general repairs — we provide trusted, affordable, and high-quality services for homeowners and small businesses in Sarasota and nearby areas. 
-    
-    Explore our full list of offerings to keep your property in top shape, inside and out.`,
+    title: "Complete Remodeling & Handyman Services",
+    text: `From interior painting, drywall repair, and flooring installation to kitchen and bathroom remodels, cabinets, doors, and general home repairs — we provide trusted, high-quality services across Tampa Bay, Sarasota, and Venice.
+
+    Explore our full list of offerings to keep your home looking and functioning its best.`,
   },
 
   general: {
@@ -81,62 +81,48 @@ export const previewServices = {
 
   areas: {
     title: "Explore Our Full Coverage Area",
-    text: `From coastal neighborhoods to busy urban streets, Hritsev BrightFix proudly serves homeowners and small businesses across Florida’s Gulf Coast. 
-    
-    Browse our service zones to find local handyman and pressure washing solutions near you — always prompt, professional, and tailored to your property’s needs.`,
+    text: `From Tampa Bay and St. Petersburg to Bradenton, Lakewood Ranch, Sarasota, and Venice, Hritsev Remodel proudly serves homeowners across Florida's Gulf Coast.
+
+    Browse our service zones to find reliable local remodeling and handyman solutions near you — always prompt, clean, and tailored to your home.`,
   },
   "anna-maria": {
-    title: "Trusted Handyman & Pressure Washing in Anna Maria",
-    text: `Offering detail-focused home maintenance and exterior cleaning throughout Anna Maria. 
-    
-    Whether it’s a beachside patio wash, window cleaning, or general repairs — Hritsev BrightFix delivers expert service with care and reliability for every job.`,
+    title: "Trusted Remodeling & Handyman Services in Anna Maria",
+    text: `Offering detail-focused home improvements, interior painting, drywall, flooring, and trim work throughout Anna Maria Island with clean, lasting results.`,
   },
   bradenton: {
-    title: "Expert Handyman & Pressure Washing in Bradenton",
-    text: `BrightFix provides reliable home improvement and pressure washing services in Bradenton. 
-    
-    From driveway and siding cleaning to interior painting and repairs, our team ensures your property stays clean, functional, and looking its best year-round.`,
+    title: "Expert Remodeling & Handyman Services in Bradenton",
+    text: `Hritsev Remodel provides reliable home remodeling, painting, drywall repair, flooring installation, and general repairs throughout Bradenton, FL.`,
   },
   clearwater: {
-    title: "Trusted Home Maintenance & Exterior Cleaning in Clearwater",
-    text: `BrightFix offers professional handyman and pressure washing services throughout Clearwater. 
-    
-    Whether it’s cleaning patios and roofs or fixing drywall and installing blinds, we help homeowners keep their spaces clean, functional, and stress-free.`,
+    title: "Trusted Home Remodeling & Handyman Help in Clearwater",
+    text: `Hritsev Remodel offers professional painting, drywall repair, flooring, doors, trim, and renovation services for homeowners across Clearwater, FL.`,
+  },
+  "lakewood-ranch": {
+    title: "Quality Home Remodeling & Carpentry in Lakewood Ranch",
+    text: `From custom trim, cabinets, and interior painting to flooring and kitchen or bath updates, Hritsev Remodel delivers clean craftsmanship in Lakewood Ranch.`,
   },
   "longboat-key": {
-    title: "Premium Handyman & Exterior Care Services in Longboat Key",
-    text: `From luxury home maintenance to detailed exterior cleaning, BrightFix delivers top-tier pressure washing and handyman solutions across Longboat Key. 
-    
-    We focus on quality, reliability, and attention to detail for every service we provide.`,
+    title: "Premium Interior Remodeling & Home Care in Longboat Key",
+    text: `Hritsev Remodel delivers detail-oriented painting, finish carpentry, flooring, cabinetry, and handyman solutions across Longboat Key.`,
   },
   "north-port": {
-    title: "Dependable Handyman & Pressure Washing in North Port",
-    text: `BrightFix provides reliable pressure washing, general repairs, and home improvement services in North Port. 
-    
-    Whether you need a quick fix or a full exterior refresh, our team delivers professional results with care and precision.`,
+    title: "Dependable Home Remodeling & Handyman Services in North Port",
+    text: `Whether you need drywall repair, new LVP flooring, interior painting, or general home repairs, Hritsev Remodel delivers dependable results in North Port.`,
   },
   "saint-petersburg": {
-    title: "Expert Pressure Washing & Handyman Help in Saint Petersburg",
-    text: `BrightFix proudly serves Saint Petersburg with top-rated exterior cleaning, home repairs, and improvement solutions. 
-    
-    From roof washing to drywall patching, our team ensures spotless results and dependable service every time.`,
+    title: "Expert Remodeling & Handyman Services in St. Petersburg",
+    text: `Hritsev Remodel proudly serves St. Petersburg with painting, drywall patching, flooring installation, kitchen & bathroom updates, and finish carpentry.`,
   },
   sarasota: {
-    title: "Trusted Pressure Washing & Handyman Services in Sarasota",
-    text: `BrightFix is your go-to team for expert home maintenance in Sarasota. 
-    
-    From spotless driveway cleaning to detailed handyman repairs, we deliver prompt, professional results that make your home look and feel its best.`,
+    title: "Trusted Remodeling & Handyman Services in Sarasota",
+    text: `Based in Sarasota, Hritsev Remodel is your local team for painting, drywall, flooring, cabinets, trim, doors, and complete kitchen or bathroom renovations.`,
   },
   tampa: {
-    title: "Complete Pressure Washing & Handyman Help in Tampa",
-    text: `From home exteriors to interior fixes, BrightFix provides Tampa residents with reliable handyman solutions and powerful pressure washing services. 
-    
-    Enjoy quick turnarounds, clean results, and honest pricing with every job.`,
+    title: "Complete Home Remodeling & Handyman Services in Tampa",
+    text: `Hritsev Remodel provides Tampa homeowners with reliable handyman repairs, interior & exterior painting, drywall, flooring, and kitchen or bath remodeling.`,
   },
   venice: {
-    title: "Professional Home Services in Venice",
-    text: `BrightFix proudly serves Venice with expert pressure washing and handyman solutions. 
-    
-    From spotless exteriors to reliable indoor repairs, we help keep your property clean, functional, and beautiful year-round.`,
+    title: "Professional Remodeling & Handyman Services in Venice",
+    text: `Hritsev Remodel proudly serves Venice, FL with crisp painting, seamless drywall repair, flooring installation, cabinetry, and trusted local home improvements.`,
   },
 };
