@@ -11,6 +11,8 @@ import { PreviewSection } from "@/components/ui/preview";
 import { Button } from "../ui/button";
 import { WorksSlider } from "../ui/swiper-pictures";
 import { EstimateForm } from "../ui/estimate-form";
+import { FaqSection } from "../ui/faq-section";
+import { HOME_FAQS } from "@/data/faq/faq-data";
 
 const ReviewBlock = dynamic(
   () => import("../ui/rewies").then((mod) => mod.ReviewBlock),
@@ -60,6 +62,7 @@ export function Main() {
           tag={mainSectionData.secondSection.tag}
           href={mainSectionData.secondSection.href}
         />
+        <FaqSection items={HOME_FAQS} />
       </div>
     </div>
   );

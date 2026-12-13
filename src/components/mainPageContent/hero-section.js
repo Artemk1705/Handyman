@@ -12,6 +12,8 @@ export function MainPageHero() {
         muted
         loop
         playsInline
+        preload="metadata"
+        poster="/images/hero-sections/general-sarasota-renovation-tampa.webp"
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
       >
         <source

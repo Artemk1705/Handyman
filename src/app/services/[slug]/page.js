@@ -10,6 +10,8 @@ import { ConclusionSection } from "@/components/ui/conclusion-section";
 import { PreviewSection } from "@/components/ui/preview";
 import { previewServices } from "@/data/preview-section/preview";
 import { EstimateForm } from "@/components/ui/estimate-form";
+import { FaqSection } from "@/components/ui/faq-section";
+import { getServiceFaqs } from "@/data/faq/faq-data";
 
 export async function generateStaticParams() {
   return Object.keys(SERVICES_PAGES).map((slug) => ({
@@ -74,6 +76,11 @@ export default async function ServicePage({ params }) {
 
       <SectionList sections={section2} />
       <SectionList sections={section3} />
+
+      <FaqSection
+        items={getServiceFaqs(slug, content.title)}
+        title={`${content.title} FAQ`}
+      />
 
       <ConclusionSection text={content.conclusion} />
     </>

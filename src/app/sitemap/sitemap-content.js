@@ -1,94 +1,127 @@
 import Link from "next/link";
+import { SERVICES_PAGES } from "@/constants/services-pages";
+import { footerAreas } from "@/data/cities/city-service";
+import { SITE_CONFIG } from "@/config/site";
+
+const MAIN_PAGES = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "All Services" },
+  { href: "/areas", label: "Service Areas" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact & Free Estimate" },
+  { href: "/schedule", label: "Schedule an Estimate" },
+  { href: "/policy", label: "Privacy Policy" },
+];
 
 export function SitemapContent() {
+  const serviceLinks = Object.entries(SERVICES_PAGES).map(([slug, data]) => ({
+    href: `/services/${slug}`,
+    label: data.title || slug,
+  }));
+
+  const cityLinks = footerAreas.map((city) => ({
+    href: `/areas/${city.slug}`,
+    label: `${city.name}, FL`,
+  }));
+
   return (
-    <div className="py-25 bg-gradient my-10">
-      <h1 className="text-white text-3xl text-center">Sitemap</h1>
-      <div className="link-color flex flex-col px-15  py-10 text-xl">
-        <h2 className="text-white text-2xl pb-10">Site`s Pages</h2>
-        <Link href="/subplan">Maintenance plan</Link>
-        <Link href="/equipment">Products</Link>
-        <Link href="/cart">Cart</Link>
-        <Link href="/service-zone/washington">Washington State service</Link>
-        <Link href="/service-zone/oregon">Oregon State service</Link>
-        <Link href="">Careers</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
-        <Link href="/services/ac-repair">Air conditioner repair service</Link>
-        <Link href="/services/ac-installation">
-          Air conditioner installation service
-        </Link>
-        <Link href="/services/ac-maintenance">
-          Air conditioner maintenance service
-        </Link>
-        <Link href="/services/cooling">Cooling service</Link>
-        <Link href="/services/heating">Heating service</Link>
-        <Link href="/services/heat-pumps">Heat pumps service</Link>
-        <Link href="/services/ductless">Ductless service</Link>
-        <Link href="/services/air-quality">Air quality service</Link>
-        <Link href="/services/electrician">Electrician service</Link>
-        <Link href="/services/emergency-service">Emergency service</Link>
-        <Link href="/services/heating-repair">Furnace repair service</Link>
-        <Link href="/services/heating-installation">
-          Furnace installation service
-        </Link>
-        <Link href="/services/heating-maintenance">
-          Furnace maintenance service
-        </Link>
-        <Link href="/services/hp-repair">Heat pumps repair service</Link>
-        <Link href="/services/hp-installation">
-          Heat pumps installation service
-        </Link>
-        <Link href="/services/hp-maintenance">
-          Heat pumps maintenance service
-        </Link>
-        <Link href="/services/mini-split-repair">
-          Mini split repair service
-        </Link>
-        <Link href="/services/mini-split-installation">
-          Mini split installation service
-        </Link>
-        <Link href="/services/mini-split-maintenance">
-          Mini split maintenance service
-        </Link>
-        <Link href="/services/air-filter">Air filter service</Link>
-        <Link href="/services/thermostat">Thermostat service</Link>
-        <Link href="/">Home</Link>
-        <Link href="/service-zone/washington/ariel">Ariel city service</Link>
-        <Link href="/service-zone/washington/buttle-ground">
-          Battle Ground city service
-        </Link>
-        <Link href="/service-zone/washington/brush-prairie">
-          Brush Prairie city service
-        </Link>
-        <Link href="/service-zone/washington/kalama">Kalama city service</Link>
-        <Link href="/service-zone/washington/kelso">Kelso city service</Link>
-        <Link href="/service-zone/washington/camas">Camas city service</Link>
-        <Link href="/service-zone/washington/ridgefield">
-          Ridgefield city service
-        </Link>
-        <Link href="/service-zone/washington/vancouver">
-          Vancouver city service
-        </Link>
-        <Link href="/service-zone/washington/washougal">
-          Washougal city service
-        </Link>
-        <Link href="/service-zone/washington/woodland">
-          Woodland city service
-        </Link>
-        <Link href="/service-zone/washington/yacolt">Yacolt service</Link>
-        <Link href="/service-zone/oregon/portland">Portland city service</Link>
-        <Link href="/service-zone/oregon/happy-valley">
-          Happy Valley service
-        </Link>
-        <Link href="/service-zone/oregon/gresham">Gresham city service</Link>
-        <Link href="/service-zone/oregon/troutdale">
-          Troutdale city service
-        </Link>
+    <main className="w-screen bg-neutral-100 py-16 px-4 company-blue-text">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            {SITE_CONFIG.brandName} Directory
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-bold uppercase mb-3">
+            Sitemap
+          </h1>
+          <p className="text-neutral-600 max-w-2xl mx-auto text-sm sm:text-base">
+            Quick access to all remodeling and handyman services, Florida
+            service areas, and company pages.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <section className="bg-white rounded-2xl shadow-md border border-neutral-200 p-6">
+            <h2 className="text-lg font-bold uppercase pb-3 mb-4 border-b-2 border-[#f4a245]">
+              Main Pages
+            </h2>
+            <ul className="space-y-2.5">
+              {MAIN_PAGES.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm sm:text-base text-[#112e4d] hover:text-[#f4a245] hover:underline transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="bg-white rounded-2xl shadow-md border border-neutral-200 p-6">
+            <h2 className="text-lg font-bold uppercase pb-3 mb-4 border-b-2 border-[#f4a245]">
+              Our Services
+            </h2>
+            <ul className="space-y-2.5">
+              {serviceLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm sm:text-base text-[#112e4d] hover:text-[#f4a245] hover:underline transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="bg-white rounded-2xl shadow-md border border-neutral-200 p-6">
+            <h2 className="text-lg font-bold uppercase pb-3 mb-4 border-b-2 border-[#f4a245]">
+              Service Areas
+            </h2>
+            <ul className="space-y-2.5">
+              {cityLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm sm:text-base text-[#112e4d] hover:text-[#f4a245] hover:underline transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <div className="mt-10 bg-[#112e4d] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+          <div className="text-center sm:text-left">
+            <h2 className="text-xl font-bold uppercase mb-1">
+              Ready to Start Your Project?
+            </h2>
+            <p className="text-sm text-neutral-200">
+              Serving Tampa Bay, St. Petersburg, Bradenton, Sarasota &amp;
+              Venice, FL.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Link
+              href="/#estimate-form"
+              className="px-6 py-3 rounded-xl company-yellow-bg company-blue-text font-bold uppercase text-sm hover:opacity-95 transition"
+            >
+              Get Free Estimate
+            </Link>
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="px-6 py-3 rounded-xl border border-white text-white font-bold uppercase text-sm hover:bg-white/10 transition"
+            >
+              Call {SITE_CONFIG.phoneDisplay}
+            </a>
+          </div>
+        </div>
       </div>
-      <div className="link-color flex flex-col px-15  py-10 text-xl">
-        <h2 className="text-white text-2xl pb-10">Site`s Posts</h2>
-      </div>
-    </div>
+    </main>
   );
 }
