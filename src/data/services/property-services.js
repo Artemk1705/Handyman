@@ -46,22 +46,22 @@ export const PAINTING_CONTENT = {
       text: "Texture and painting work together to create clean, polished, and durable surfaces throughout your home. Fresh paint improves color, brightness, and protection, while proper texture repair helps walls and ceilings look smooth, consistent, and professionally finished. Whether your home needs interior updates, exterior repainting, damaged texture restoration, or full surface preparation, Hritsev Remodel focuses on creating results that look beautiful and last.",
     },
     {
-      image: HERO_IMAGES.painting2,
+      image: HERO_IMAGES.expainting3,
       title: "Exterior Painting with Careful Surface Preparation",
       text: "For exterior painting, preparation is one of the most important parts of the process. We pressure wash the home to remove dust, dirt, mildew, and loose debris before painting begins. We also inspect exterior surfaces for cracks, peeling paint, and damaged areas, then repair visible imperfections so the new paint can bond properly and protect the home against Florida heat, humidity, rain, and daily outdoor exposure.",
     },
     {
-      image: HERO_IMAGES.expainting4,
+      image: HERO_IMAGES.drywall1,
       title: "Interior Painting and Texture Restoration",
       text: "Inside the home, we prepare walls and ceilings by repairing holes, cracks, dents, and uneven areas before applying paint. If the existing texture is damaged, patchy, or inconsistent, we restore it so the surface blends naturally with the surrounding area. This helps avoid visible repair marks and gives the room a cleaner, smoother, more finished appearance after painting.",
     },
     {
-      image: HERO_IMAGES.painting4,
+      image: HERO_IMAGES.painting,
       title: "Why Texture Repair Matters Before Painting",
       text: "Painting over damaged texture often makes imperfections more noticeable instead of hiding them. Uneven patches, old repairs, nail holes, water damage, and cracked surfaces can show through fresh paint if they are not corrected first. Proper texture repair creates a better foundation for painting and helps the final finish look consistent across the entire wall or ceiling.",
     },
     {
-      image: HERO_IMAGES.painting1,
+      image: HERO_IMAGES.expainting2,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides detailed texture and painting services with careful preparation, clean workmanship, and attention to every surface. From pressure washing exterior walls to repairing interior holes and restoring damaged texture, we focus on the steps that make the final result stronger, cleaner, and more professional.",
     },
@@ -76,26 +76,27 @@ export const FLOORING_CONTENT = {
   backgroundImage: HERO_IMAGES.flooring,
   sections: [
     {
-      image: HERO_IMAGES.expainting4,
+      image: HERO_IMAGES.flooring1,
       title: "Upgrade the Look and Feel of Your Home",
       text: "New flooring can completely change how your home looks, feels, and functions every day. Professionally installed floors create a cleaner, more modern appearance while improving comfort, durability, and long-term value. Whether you are updating one room or renovating several areas, quality flooring helps make the entire space feel more finished and inviting.",
     },
     {
-      image: HERO_IMAGES.flooring1,
+      image: HERO_IMAGES.flooring2,
       title: "Flooring Options We Install",
       text: "We install laminate, vinyl, hardwood, and other popular flooring materials with careful preparation and precise fitting. Every project starts with attention to the surface, layout, transitions, and edges to make sure the final result looks clean and performs well. Our goal is to create flooring that feels solid, looks polished, and holds up to everyday use.",
     },
     {
-      image: HERO_IMAGES.flooring2,
+      image: HERO_IMAGES.flooring3,
       title: "When It’s Time to Replace Flooring",
       text: "Old or damaged flooring can make a home feel worn, uneven, or outdated. Scratches, stains, lifting boards, soft spots, gaps, water damage, and difficult-to-clean surfaces are all signs that replacement may be the best option. Installing new flooring can improve both the appearance of your home and the way each room functions.",
     },
     {
-      image: HERO_IMAGES.flooring3,
+      image: HERO_IMAGES.tilingHero,
       title: "Professional Installation Matters",
       text: "Flooring needs to be installed correctly to look good and last. Poor preparation, uneven cuts, weak seams, or rushed installation can lead to problems over time. We focus on accurate measurements, clean edges, secure placement, and smooth transitions so your new floors have a professional finish from wall to wall.",
     },
     {
+      image: HERO_IMAGES.painting4,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable flooring installation with a focus on craftsmanship, detail, and clean results. We treat every project with care, from preparation to final cleanup, making sure your space is improved without unnecessary stress. Our work is designed to give your home a durable, polished, and comfortable finish.",
     },
@@ -121,16 +122,19 @@ export const CABINETS_INSTALLATION_CONTENT = {
     },
 
     {
+      image: HERO_IMAGES.painting,
       title: "Cabinet Painting and Surface Preparation",
       text: "Before painting begins, cabinet surfaces must be carefully cleaned, sanded, repaired, and prepared to create a smooth and durable finish. We remove imperfections, repair damaged areas, and prepare surfaces for even paint coverage.\n\nOur cabinet painting process is designed to deliver clean finishes without visible brush marks, rough textures, or uneven color. Professionally painted cabinets can completely refresh the appearance of a room without full replacement.",
     },
 
     {
+      image: HERO_IMAGES.kitchen,
       title: "When It’s Time to Update Cabinets",
       text: "Worn finishes, damaged doors, outdated styles, poor storage layouts, and visible aging are common signs that cabinets may need replacement or refinishing. Cabinets experience daily use and naturally begin showing wear over time.\n\nUpdating cabinets can improve both the appearance and functionality of a space while increasing storage efficiency and helping the entire room feel newer and more organized.",
     },
 
     {
+      image: HERO_IMAGES.remodel1,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel focuses on quality craftsmanship, clean installation, and detailed preparation throughout every cabinet project. From accurate alignment to smooth painted finishes, we take the time to create results that look modern, polished, and built to last.\n\nOur goal is to improve the appearance, functionality, and overall value of your space while providing reliable service and professional results from start to finish.",
     },
@@ -144,26 +148,31 @@ export const GENERAL_HOME_IMPROVEMENT_CONTENT = {
   backgroundImage: HERO_IMAGES.general,
   sections: [
     {
+      image: HERO_IMAGES.remodel1,
       title: "Improve the Comfort and Functionality of Your Home",
       text: "Home improvement projects help keep your property functional, updated, and visually appealing over time. From small upgrades to larger renovation work, improving different areas of the home can increase comfort, improve daily living, and add long-term value.\n\nAt Hritsev Remodel, we provide reliable home improvement services designed to help homeowners maintain and upgrade their spaces with quality workmanship and attention to detail.",
     },
 
     {
+      image: HERO_IMAGES.expainting1,
       title: "Complete Home Improvement Services",
       text: "We handle a wide range of interior and exterior improvement projects, including repairs, upgrades, installations, finishing work, remodeling support, and general property improvements. Every project is completed with careful preparation and professional craftsmanship.\n\nWhether you need updates for a single room or improvements throughout the property, we focus on delivering clean, durable, and professionally finished results.",
     },
 
     {
+      image: HERO_IMAGES.carpentry1,
       title: "When Home Improvements Become Necessary",
       text: "Over time, homes naturally begin to show signs of wear, aging materials, outdated designs, and reduced functionality. Damaged surfaces, worn finishes, inefficient layouts, and unfinished details are common reasons homeowners choose to invest in improvements.\n\nMaking upgrades at the right time helps maintain the condition of the property while creating a more comfortable and modern living environment for everyday use.",
     },
 
     {
+      image: HERO_IMAGES.siding1,
       title: "Attention to Detail on Every Project",
       text: "Successful home improvement work requires proper planning, quality materials, and careful execution. Rushed repairs or poor workmanship often create additional problems and reduce the overall appearance of the space.\n\nWe focus on clean installation, precise finishing work, and reliable construction methods to ensure every improvement looks professional and performs well over time.",
     },
 
     {
+      image: HERO_IMAGES.painting3,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel focuses on dependable service, quality craftsmanship, and clear communication throughout every project. We understand that home improvements are an investment in both comfort and property value, which is why we approach every job with care and professionalism.\n\nOur goal is to deliver clean, durable, and visually polished results that improve the appearance, functionality, and long-term condition of your home.",
     },
@@ -177,26 +186,31 @@ export const CARPENTRY_FRAMING_CONTENT = {
   backgroundImage: HERO_IMAGES.framing,
   sections: [
     {
+      image: HERO_IMAGES.carpentry1,
       title: "Strong Structural Work with Quality Craftsmanship",
       text: "Professional carpentry and framing provide the foundation for durable, functional, and visually polished spaces throughout your home. From structural framing to detailed finish carpentry, quality workmanship plays an important role in both remodeling projects and everyday home improvements.\n\nAt Hritsev Remodel, we focus on accurate measurements, solid construction, and clean finishing details to ensure every project is built safely, properly, and designed to last.",
     },
 
     {
+      image: HERO_IMAGES.siding1,
       title: "Professional Carpentry and Framing Services",
       text: "We provide framing and carpentry services for remodeling projects, room updates, structural improvements, trim work, custom features, repairs, and general construction needs. Every project is completed with careful planning and attention to detail.\n\nProper framing creates stability and support for walls, ceilings, doors, and other structural elements, while finish carpentry helps complete the space with clean and professional visual details.",
     },
 
     {
+      image: HERO_IMAGES.trimDrywall,
       title: "When Carpentry or Framing Work Is Needed",
       text: "Damaged wood, aging structures, uneven framing, unfinished spaces, and remodeling projects are common reasons homeowners need professional carpentry or framing services. Poor construction or older materials can affect both appearance and long-term durability.\n\nUpdating framing or adding custom carpentry work can improve structural support, functionality, organization, and the overall appearance of your interior spaces.",
     },
 
     {
+      image: HERO_IMAGES.doors,
       title: "Precision and Attention to Detail Matter",
       text: "Successful carpentry work requires accurate cuts, level installation, secure fastening, and careful alignment throughout the project. Small mistakes during framing or finish work can create visible problems later during drywall, flooring, trim, or cabinet installation.\n\nWe focus on precise workmanship, clean construction methods, and detailed finishing work to ensure every project looks professional and performs reliably over time.",
     },
 
     {
+      image: HERO_IMAGES.trim,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides dependable carpentry and framing services with a strong focus on quality craftsmanship and professional results. We approach every project with attention to structure, detail, and long-term durability instead of rushed construction.\n\nOur goal is to create strong, clean, and visually polished results that improve both the functionality and appearance of your home while delivering reliable service from start to finish.",
     },
@@ -210,26 +224,31 @@ export const DOORS_INSTALLATION_CONTENT = {
   title: "Doors Installation",
   sections: [
     {
+      image: HERO_IMAGES.painting3,
       title: "Improve Style, Comfort, and Functionality",
       text: "Professionally installed doors improve the appearance, comfort, and functionality of your home while adding better privacy, insulation, and everyday convenience. Doors play an important role in both the design and practical use of a space.\n\nWhether you are replacing outdated doors, updating damaged frames, or installing new doors during a remodel, quality installation helps create a cleaner and more polished appearance throughout the property.",
     },
 
     {
+      image: HERO_IMAGES.expainting2,
       title: "Professional Door Installation Services",
       text: "Proper door installation requires accurate measurements, level alignment, secure framing, and smooth hardware operation. Poorly installed doors can create gaps, sticking, uneven movement, drafts, and long-term structural problems.\n\nWe install doors with careful attention to fitting, spacing, hardware placement, and finishing details to ensure reliable performance and a professional appearance from every angle.",
     },
 
     {
+      image: HERO_IMAGES.trim,
       title: "When It’s Time to Replace Doors",
       text: "Old or damaged doors can affect both the appearance and efficiency of your home. Cracks, drafts, moisture damage, sticking doors, worn hardware, and outdated styles are common signs that replacement may be needed.\n\nInstalling new doors can improve energy efficiency, increase privacy, reduce noise, and give the home a more updated and modern look.",
     },
 
     {
+      image: HERO_IMAGES.painting4,
       title: "Attention to Detail During Installation",
       text: "Door installation involves more than simply attaching a door to a frame. The alignment, spacing, hardware adjustment, trim fitting, and final finishing details all affect how the door looks and functions over time.\n\nWe focus on clean installation, smooth operation, secure fitting, and detailed finishing work to ensure every door opens properly, fits correctly, and blends naturally with the surrounding space.",
     },
 
     {
+      image: HERO_IMAGES.siding1,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable door installation services with a focus on precision, clean workmanship, and long-lasting quality. We take the time to properly prepare, install, and finish every project to ensure professional results.\n\nOur goal is to improve the comfort, functionality, and appearance of your home while delivering dependable service and quality craftsmanship from start to finish.",
     },
@@ -243,26 +262,31 @@ export const CLOSETS_REMODEL_CONTENT = {
   title: "Closets Remodel",
   sections: [
     {
+      image: HERO_IMAGES.cabpaint1,
       title: "Improve Storage and Organization Throughout Your Home",
       text: "A professionally remodeled closet can improve both the functionality and appearance of your space while making everyday organization easier and more efficient. Well-designed closet layouts help maximize storage, reduce clutter, and create a cleaner, more comfortable environment throughout the home.\n\nWhether you are updating a small closet or redesigning a larger storage area, quality remodeling helps transform unused or inefficient space into something practical, organized, and visually polished.",
     },
 
     {
+      image: HERO_IMAGES.flooring2,
       title: "Custom Closet Remodeling Solutions",
       text: "Every home has different storage needs, which is why closet remodeling should be designed around functionality, layout, and daily use. We create customized closet spaces with shelving, storage sections, hanging areas, and finishing details that improve organization and accessibility.\n\nOur goal is to make the closet feel more open, efficient, and easier to use while maintaining a clean and modern appearance that fits naturally within the rest of the home.",
     },
 
     {
+      image: HERO_IMAGES.trimDrywall,
       title: "When It’s Time to Remodel a Closet",
       text: "Limited storage space, poor layouts, damaged shelving, outdated designs, and cluttered organization are common signs that a closet may need remodeling. Older closet systems often fail to provide enough functionality for changing storage needs over time.\n\nUpdating the closet can improve daily convenience, create better organization, and help maximize the available space without requiring major structural changes to the home.",
     },
 
     {
+      image: HERO_IMAGES.doors,
       title: "Attention to Detail During Every Remodel",
       text: "Closet remodeling requires careful planning, accurate measurements, and clean installation to create a finished and functional result. Uneven shelving, poor spacing, weak supports, or rushed construction can reduce both appearance and long-term durability.\n\nWe focus on clean layouts, secure installation, smooth finishing details, and practical storage solutions that improve both functionality and visual appeal throughout the space.",
     },
 
     {
+      image: HERO_IMAGES.painting4,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable closet remodeling services with a focus on organization, craftsmanship, and professional results. We take the time to carefully plan and complete every project with attention to detail and long-lasting quality.\n\nOur goal is to create closet spaces that feel organized, functional, modern, and comfortable while improving the overall appearance and usability of your home.",
     },
@@ -276,26 +300,31 @@ export const TRIM_MOULDING_CONTENT = {
   backgroundImage: HERO_IMAGES.trim,
   sections: [
     {
+      image: HERO_IMAGES.painting4,
       title: "Add Clean Finishing Details to Your Home",
       text: "Trim and moulding help complete the appearance of a space by adding depth, structure, and refined finishing details throughout the home. Professionally installed trim creates cleaner transitions between walls, ceilings, floors, doors, and windows while improving the overall style of the interior.\n\nWhether you are updating outdated finishes or adding decorative details during a remodel, quality trim work helps create a more polished and visually connected appearance in every room.",
     },
 
     {
+      image: HERO_IMAGES.flooring2,
       title: "Professional Trim and Moulding Installation",
       text: "Proper trim installation requires accurate measurements, clean cuts, smooth alignment, and careful finishing work to achieve a professional result. Poorly installed trim can leave visible gaps, uneven corners, rough seams, and inconsistent lines throughout the space.\n\nWe install baseboards, crown moulding, window trim, door casing, and decorative trim with attention to detail and precise craftsmanship designed to create clean and durable finishes.",
     },
 
     {
+      image: HERO_IMAGES.siding1,
       title: "When It’s Time to Replace Trim or Moulding",
       text: "Damaged trim, outdated styles, water exposure, cracked moulding, and worn finishes are common signs that replacement or upgrades may be needed. Over time, trim can become chipped, separated, faded, or damaged through everyday use and aging.\n\nUpdating trim and moulding can instantly improve the appearance of a room while helping the entire interior feel newer, cleaner, and more professionally finished.",
     },
 
     {
+      image: HERO_IMAGES.trimDrywall,
       title: "Attention to Detail Makes the Difference",
       text: "Trim and moulding installation requires precision because even small mistakes can become highly visible after painting and finishing. Uneven spacing, rough joints, or poor alignment can reduce the overall appearance of the entire room.\n\nWe focus on smooth transitions, sharp corners, secure installation, and detailed finishing work to ensure every section of trim looks clean, balanced, and professionally completed.",
     },
 
     {
+      image: HERO_IMAGES.remodel1,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable trim and moulding installation services with a strong focus on craftsmanship, clean workmanship, and lasting quality. We take the time to properly measure, install, and finish every detail with care.\n\nOur goal is to create polished interior finishes that improve the style, comfort, and overall appearance of your home while delivering dependable service from start to finish.",
     },
@@ -309,26 +338,31 @@ export const DRYWALL_WORK_CONTENT = {
   title: "Drywall Work",
   sections: [
     {
+      image: HERO_IMAGES.drywall1,
       title: "Create Smooth and Clean Interior Surfaces",
       text: "Professional drywall work helps create strong, smooth, and visually clean walls and ceilings throughout your home. Proper drywall installation and repair improve the appearance of interior spaces while preparing surfaces for painting, texture, trim, and finishing work.\n\nWhether you are remodeling a room, repairing damaged walls, or updating older surfaces, quality drywall work helps create a cleaner and more polished final result throughout the property.",
     },
 
     {
+      image: HERO_IMAGES.painting,
       title: "Professional Drywall Installation and Repairs",
       text: "Drywall projects require accurate measurements, secure installation, smooth finishing, and careful preparation to achieve professional results. Poor drywall work can leave visible seams, uneven surfaces, cracks, and imperfections that become more noticeable after painting.\n\nWe provide drywall installation, patching, repairs, finishing, and surface preparation with attention to detail and clean workmanship designed to create smooth and durable surfaces.",
     },
 
     {
+      image: HERO_IMAGES.trimDrywall,
       title: "When Drywall Repair Becomes Necessary",
       text: "Holes, cracks, water damage, dents, uneven textures, and aging surfaces are common signs that drywall repair or replacement may be needed. Damage can occur over time from moisture, settling, remodeling work, furniture impact, or previous poor-quality repairs.\n\nRepairing damaged drywall helps improve both the appearance and structural condition of interior spaces while preparing the area for painting or additional remodeling work.",
     },
 
     {
+      image: HERO_IMAGES.painting1,
       title: "Smooth Finishing and Texture Preparation",
       text: "Proper drywall finishing requires careful sanding, blending, patching, and texture preparation to create consistent surfaces throughout the room. Uneven repairs or rushed finishing can leave visible imperfections that affect the final appearance after painting.\n\nWe focus on smooth transitions, clean texture blending, and detailed finishing work to ensure repaired or newly installed drywall looks natural and professionally completed.",
     },
 
     {
+      image: HERO_IMAGES.paintingren,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable drywall services with a strong focus on clean workmanship, detailed finishing, and long-lasting quality. We approach every project with attention to preparation, precision, and professional results.\n\nOur goal is to create smooth, durable, and visually polished walls and ceilings that improve the comfort, appearance, and overall condition of your home.",
     },
@@ -343,26 +377,31 @@ export const KITCHEN_REMODEL_CONTENT = {
   backgroundImage: HERO_IMAGES.kitchen,
   sections: [
     {
+      image: HERO_IMAGES.cabpaint1,
       title: "Transform the Most Important Space in Your Home",
       text: "The kitchen is one of the most used and most visible areas of any home. A professional kitchen remodel can improve functionality, organization, comfort, and overall appearance while creating a more modern and practical space for everyday living.\n\nWhether you want to update outdated finishes, improve the layout, add storage, or completely renovate the space, quality remodeling helps make the kitchen feel cleaner, more open, and better suited to your lifestyle.",
     },
 
     {
+      image: HERO_IMAGES.cabpaint2,
       title: "Complete Kitchen Remodeling Services",
       text: "Kitchen remodeling involves many different elements working together to create a finished and functional result. We handle cabinets, flooring, drywall, trim, tile, painting, lighting preparation, and other remodeling details with careful planning and professional craftsmanship.\n\nEvery part of the project is completed with attention to layout, functionality, clean installation, and visual balance to ensure the kitchen feels both practical and visually polished.",
     },
 
     {
+      image: HERO_IMAGES.flooring1,
       title: "When It’s Time to Remodel Your Kitchen",
       text: "Outdated cabinets, damaged surfaces, poor layouts, limited storage, worn flooring, and aging finishes are common signs that a kitchen remodel may be needed. Older kitchens often lack the functionality, organization, and open design that homeowners want today.\n\nUpdating the kitchen can improve workflow, increase storage space, modernize the appearance of the home, and add long-term property value while making everyday use more comfortable and efficient.",
     },
 
     {
+      image: HERO_IMAGES.painting,
       title: "Attention to Detail Throughout the Process",
       text: "Successful kitchen remodeling requires careful planning, accurate measurements, clean installation, and detailed finishing work throughout every stage of the project. Poor alignment, uneven surfaces, or rushed construction can affect both appearance and long-term durability.\n\nWe focus on clean workmanship, proper preparation, smooth finishes, and precise installation to ensure every part of the kitchen remodel looks professional and functions reliably over time.",
     },
 
     {
+      image: HERO_IMAGES.cabinet,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable kitchen remodeling services with a strong focus on craftsmanship, communication, and quality results. We understand that kitchen projects are a major investment, which is why we approach every remodel with professionalism and attention to detail.\n\nOur goal is to create kitchens that feel modern, functional, comfortable, and visually polished while delivering dependable service and long-lasting quality from start to finish.",
     },
@@ -376,26 +415,31 @@ export const BATHROOM_REMODEL_CONTENT = {
   backgroundImage: HERO_IMAGES.bath,
   sections: [
     {
+      image: HERO_IMAGES.tilingHero,
       title: "Upgrade Comfort and Modernize Your Space",
       text: "A professionally remodeled bathroom can improve comfort, functionality, and the overall appearance of your home while creating a cleaner and more relaxing environment. Modern bathroom upgrades help improve organization, maximize space, and make everyday routines more convenient.\n\nWhether you want to update outdated finishes, replace damaged materials, improve the layout, or completely renovate the space, quality remodeling helps create a bathroom that feels modern, comfortable, and visually polished.",
     },
 
     {
+      image: HERO_IMAGES.flooring3,
       title: "Complete Bathroom Remodeling Services",
       text: "Bathroom remodeling involves many different elements working together to create a functional and durable final result. We handle tile installation, drywall work, vanities, flooring, trim, painting, texture repairs, fixture preparation, and finishing details with careful planning and professional craftsmanship.\n\nEvery stage of the project is completed with attention to layout, moisture protection, clean installation, and smooth finishing work designed to improve both appearance and long-term durability.",
     },
 
     {
+      image: HERO_IMAGES.drywall1,
       title: "When It’s Time to Remodel Your Bathroom",
       text: "Water damage, outdated fixtures, worn surfaces, poor storage, cracked tile, aging finishes, and inefficient layouts are common signs that a bathroom remodel may be needed. Older bathrooms often lose functionality over time and may no longer meet the comfort or storage needs of the household.\n\nUpdating the bathroom can improve organization, increase comfort, modernize the appearance of the space, and help add long-term value to the property while making the room easier to maintain and enjoy.",
     },
 
     {
+      image: HERO_IMAGES.cabpaint2,
       title: "Attention to Detail Throughout the Project",
       text: "Bathroom remodeling requires careful preparation, accurate installation, and detailed finishing work to ensure the space looks professional and performs reliably over time. Poor workmanship can lead to uneven surfaces, moisture problems, damaged materials, and visible installation flaws.\n\nWe focus on clean construction, smooth finishes, secure installation, and detailed craftsmanship throughout every stage of the remodel to create a bathroom that feels finished, durable, and visually balanced.",
     },
 
     {
+      image: HERO_IMAGES.flooring1,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable bathroom remodeling services with a strong focus on craftsmanship, communication, and quality results. We understand that bathroom renovations are an important investment in both comfort and property value, which is why we approach every project with professionalism and attention to detail.\n\nOur goal is to create bathrooms that feel modern, functional, clean, and comfortable while delivering dependable service and long-lasting quality from start to finish.",
     },

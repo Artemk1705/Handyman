@@ -37,6 +37,8 @@ export const HERO_IMAGES = {
     "/images/hero-sections/kitchen-remodel-renovation-sarasota-cabinets-tampa.webp",
   painting1:
     "/images/content-blocks/painting-interierpaintig-sarasota-tampa-exterier.webp",
+  painting2:
+    "/images/content-blocks/exterier-painting-renovation-remodel.webp",
   cabpaint1:
     "/images/content-blocks/cabinets-painting-cabinets-installation.webp",
   cabpaint2:
@@ -62,7 +64,13 @@ export const HERO_IMAGES = {
   remodel1:
     "/images/content-blocks/remodel-renovation-flooring-laminate-painting-ceiling-baseboards-trim.webp",
   expainting4:
-    "/images/content-blocks/remodel-renovation-flooring-laminate-painting-ceiling-baseboards-trim.webp",
+    "/images/content-blocks/siding-painting-trim-hardboards-renovation-remodel.webp",
+  siding1:
+    "/images/content-blocks/siding-painting-trim-hardboards-renovation-remodel.webp",
   flooring3:
     "/images/content-blocks/tiling-floors-tile-flooring-laminate-hardwood.webp",
+  tilingHero:
+    "/images/hero-sections/tiling-sarasota-bathroom-remodel-flooring-tampa-renovation.webp",
+  trimDrywall:
+    "/images/tampa-sarasota-remodel-renovation-trim-drywall.webp",
 };

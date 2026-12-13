@@ -51,7 +51,8 @@ export function MainPageHero() {
         </video>
       )}
       {/* Затемнение */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/45 z-10 pointer-events-none" />
 
       {/* Контент */}
       <div className="title_main_text_container">
