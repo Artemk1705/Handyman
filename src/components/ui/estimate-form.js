@@ -158,9 +158,14 @@ export function EstimateForm({
     >
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-neutral-200 p-5 sm:p-10 company-blue-text overflow-hidden">
         <div className="text-center mb-8">
-          <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            Tampa Bay, Sarasota &amp; Venice Areas
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+            <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              Tampa Bay, Sarasota &amp; Venice Areas
+            </span>
+            <span className="inline-block bg-[#112e4d] text-[#f4a245] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              15% Off Labor · Book by Dec 31
+            </span>
+          </div>
           <h2 className="text-2xl sm:text-3xl font-bold uppercase mb-2">
             {title}
           </h2>

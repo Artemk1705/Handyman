@@ -18,6 +18,7 @@ import Script from "next/script";
 
 import Navbar from "@/layout/navbar";
 import Footer from "@/layout/footer";
+import { PromoBanner } from "@/components/ui/promo-banner";
 
 export const viewport = {
   width: "device-width",
@@ -237,6 +238,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
+        <PromoBanner />
         <Navbar />
         {children}
         <Footer />
