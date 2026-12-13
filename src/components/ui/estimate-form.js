@@ -111,22 +111,36 @@ export function EstimateForm({
         );
       }
 
+      let navigated = false;
+      const goToThankYou = () => {
+        if (!navigated) {
+          navigated = true;
+          router.push("/thank-you");
+        }
+      };
+
       window.gtag?.("event", "generate_lead", {
         event_category: "estimate_form",
         event_label: formData.service || "general",
       });
 
-      if (SITE_CONFIG.googleAdsFormConversion) {
-        window.gtag?.("event", "conversion", {
-          send_to: SITE_CONFIG.googleAdsFormConversion,
-        });
-      }
-
       window.oaiq?.("measure", "lead_created", {
         type: "customer_action",
       });
 
-      router.push("/thank-you");
+      if (
+        SITE_CONFIG.googleAdsFormConversion &&
+        typeof window.gtag === "function"
+      ) {
+        window.gtag("event", "conversion", {
+          send_to: SITE_CONFIG.googleAdsFormConversion,
+          event_callback: goToThankYou,
+          event_timeout: 1000,
+        });
+        setTimeout(goToThankYou, 1000);
+      } else {
+        goToThankYou();
+      }
     } catch (err) {
       setErrorMessage(
         err?.message ||

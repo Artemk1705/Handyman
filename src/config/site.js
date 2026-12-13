@@ -2,9 +2,8 @@ export const SITE_CONFIG = {
   brandName: "Hritsev Remodel",
   legalName: "Hritsev Remodel LLC",
   location: "Sarasota, FL 34243",
-  // Replace with your new local (941) number in one place when ready:
-  phoneDisplay: "(562) 643-6373",
-  phoneHref: "tel:+15626436373",
+  phoneDisplay: "(941) 312-1090",
+  phoneHref: "tel:+19413121090",
   googleAdsId: "AW-18199502292",
   googleAdsCallConversion: "AW-18199502292/kiCoCP60vrscENS7meZD",
   googleAdsFormConversion:

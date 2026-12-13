@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -14,7 +16,21 @@ export function Contactmain() {
           <div className="flex flex-col py-5 leading-8">
             <h4>Phone</h4>
             <p>
-              <a href={SITE_CONFIG.phoneHref} className="underline font-bold">
+              <a
+                href={SITE_CONFIG.phoneHref}
+                className="underline font-bold"
+                onClick={() => {
+                  window.gtag?.("event", "conversion", {
+                    send_to: SITE_CONFIG.googleAdsCallConversion,
+                  });
+                  window.oaiq?.(
+                    "measure",
+                    "custom",
+                    { type: "custom" },
+                    { custom_event_name: "phone" }
+                  );
+                }}
+              >
                 {SITE_CONFIG.phoneDisplay}
               </a>
             </p>

@@ -12,7 +12,21 @@ function Footer() {
     <div className=" w-screen">
       <div className="text-center py-8 px-[5px] text-white uppercase font-medium text-xl company-blue-bg">
         Your Trusted Partner in Remodeling &amp; Renovation Services{" "}
-        <a href={SITE_CONFIG.phoneHref} className="underline">
+        <a
+          href={SITE_CONFIG.phoneHref}
+          className="underline"
+          onClick={() => {
+            window.gtag?.("event", "conversion", {
+              send_to: SITE_CONFIG.googleAdsCallConversion,
+            });
+            window.oaiq?.(
+              "measure",
+              "custom",
+              { type: "custom" },
+              { custom_event_name: "phone" }
+            );
+          }}
+        >
           {SITE_CONFIG.phoneDisplay}
         </a>
       </div>
