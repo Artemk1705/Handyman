@@ -17,7 +17,7 @@ export function Button({ className = "", variant = "default", ...props }) {
     products:
       "nav-button-gradient w-[180px] xl:w-[195px] text-white xl:px-[45px] py-[8px] xl:py-[10px] rounded-[25px] base ",
     scroll:
-      " fixed bottom-5 sm:right-5 right-44 z-[99999] company-yellow-bg company-blue-text font-black w-24 h-14 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-all duration-300 cursor-pointer",
+      " fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[99999] company-yellow-bg company-blue-text font-black text-xs sm:text-sm px-4 h-11 sm:px-5 sm:h-12 whitespace-nowrap rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-all duration-300 cursor-pointer",
     call: "base company-blue-text text-black uppercase xl:w-[260px] xl:py-[10px] py-[7px] px-[20px] my-[7px] rounded-3xl",
   };
 

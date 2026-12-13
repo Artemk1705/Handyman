@@ -20,48 +20,42 @@ const Burger = () => {
   }, [pathname]);
 
   return (
-    <div className="relative company-yellow-bg h-55 w-full">
+    <div className="relative company-yellow-bg w-full py-4 px-4 flex items-center justify-center">
       {/* Бургер */}
       <button
+        type="button"
+        aria-label="Open menu"
         onClick={toggleBurger}
-        className="absolute left-4 top-30 -translate-y-1/2 z-30 flex flex-col space-y-1"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex flex-col space-y-1.5 p-2 cursor-pointer"
       >
-        <span className="w-10 h-1 company-blue-bg rounded" />
-        <span className="w-10 h-1 company-blue-bg rounded" />
-        <span className="w-10 h-1 company-blue-bg rounded" />
+        <span className="w-8 h-1 company-blue-bg rounded" />
+        <span className="w-8 h-1 company-blue-bg rounded" />
+        <span className="w-8 h-1 company-blue-bg rounded" />
       </button>
 
       {/* Центр */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="flex flex-col items-center gap-3 pointer-events-auto">
-          <Link href="/">
-            <Image
-              src="/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp"
-              width={57}
-              height={80}
-              alt="Logo"
-            />
+      <div className="flex flex-col items-center gap-2.5">
+        <Link href="/">
+          <Image
+            src="/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp"
+            width={52}
+            height={72}
+            alt="Logo"
+          />
+        </Link>
+
+        <Button variant="blur">
+          <Link className="uppercase text-xs xl:text-base" href="/areas">
+            OUR AREAS
           </Link>
+        </Button>
 
-          <Button variant="blur">
-            <Link className="uppercase text-xs xl:text-base" href="/areas">
-              OUR AREAS
-            </Link>
-          </Button>
-
-          <ContactButton
-            type="call"
-            variant="call"
-            text={`CALL US ${SITE_CONFIG.phoneDisplay}`}
-            href={SITE_CONFIG.phoneHref}
-          />
-          <ContactButton
-            type="estimate"
-            variant="blur"
-            text="GET ESTIMATE"
-            href="/#estimate-form"
-          />
-        </div>
+        <ContactButton
+          type="call"
+          variant="call"
+          text={`CALL US ${SITE_CONFIG.phoneDisplay}`}
+          href={SITE_CONFIG.phoneHref}
+        />
       </div>
 
       {/* Затемнение */}
@@ -120,6 +114,14 @@ const Burger = () => {
             className="text-xl font-semibold hover:underline"
           >
             Contact
+          </Link>
+
+          <Link
+            href="/#estimate-form"
+            onClick={closeBurger}
+            className="text-xl font-bold company-yellow hover:underline"
+          >
+            Get Free Estimate
           </Link>
         </div>
       </div>

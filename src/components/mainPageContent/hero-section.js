@@ -55,10 +55,10 @@ export function MainPageHero() {
             2xl:top-[27%]
           "
         >
-          <div className="mb-10 flex flex-wrap gap-4 justify-center xl:justify-start w-full">
+          <div className="mb-6 sm:mb-10 flex flex-wrap gap-4 justify-center xl:justify-start w-full">
             <ContactButton
               type="estimate"
-              variant="blur"
+              variant="navblur"
               text="GET ESTIMATE"
               href="#estimate-form"
             />
@@ -67,18 +67,16 @@ export function MainPageHero() {
               variant="navblur"
               text={`CALL ${SITE_CONFIG.phoneDisplay}`}
               href={SITE_CONFIG.phoneHref}
+              className="hidden min-[1400px]:inline-block"
             />
           </div>
-          <h1 className="font-header company-yellow text-6xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase text-shadow-lg">
+          <h1 className="font-header company-yellow text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase text-shadow-lg">
             your local, trusted
             <br />
             remodeling
             <br />&amp;
             <br />
             renovation services
-            <br />
-            <br />
-            Sarasota, FL
           </h1>
         </div>
       </div>

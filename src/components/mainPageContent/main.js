@@ -27,11 +27,11 @@ export function Main() {
           variant="scroll"
           onClick={() =>
             document
-              .getElementById("services")
+              .getElementById("estimate-form")
               ?.scrollIntoView({ behavior: "smooth" })
           }
         >
-          SERVICES
+          GET ESTIMATE
         </Button>
         <PreviewSection
           title={previewData.mainPreview.title}

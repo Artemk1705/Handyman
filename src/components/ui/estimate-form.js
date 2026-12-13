@@ -140,12 +140,12 @@ export function EstimateForm({
   return (
     <section
       id="estimate-form"
-      className="w-screen bg-neutral-100 py-14 px-4 scroll-mt-24"
+      className="w-screen bg-neutral-100 py-14 pb-20 sm:pb-14 px-4 scroll-mt-24"
     >
-      <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-neutral-200 p-6 sm:p-10 company-blue-text">
+      <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-neutral-200 p-5 sm:p-10 company-blue-text overflow-hidden">
         <div className="text-center mb-8">
           <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            Sarasota &amp; Surrounding Areas
+            Tampa Bay, Sarasota &amp; Venice Areas
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold uppercase mb-2">
             {title}
@@ -178,7 +178,7 @@ export function EstimateForm({
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="est-name"
                 className="block text-sm font-semibold mb-1"
@@ -193,11 +193,11 @@ export function EstimateForm({
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="John Smith"
-                className="w-full h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+                className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="est-phone"
                 className="block text-sm font-semibold mb-1"
@@ -212,11 +212,11 @@ export function EstimateForm({
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="(941) 555-0199"
-                className="w-full h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+                className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="est-email"
                 className="block text-sm font-semibold mb-1"
@@ -230,11 +230,11 @@ export function EstimateForm({
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
-                className="w-full h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+                className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="est-city"
                 className="block text-sm font-semibold mb-1"
@@ -248,8 +248,8 @@ export function EstimateForm({
                 list="sarasota-areas-list"
                 value={formData.city}
                 onChange={handleChange}
-                placeholder="Sarasota, Bradenton, Venice..."
-                className="w-full h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+                placeholder="Tampa, St. Pete, Sarasota, Venice..."
+                className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
               />
               <datalist id="sarasota-areas-list">
                 {SERVICE_AREA_CITIES.map((city) => (
@@ -259,7 +259,7 @@ export function EstimateForm({
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="est-service"
               className="block text-sm font-semibold mb-1"
@@ -271,7 +271,7 @@ export function EstimateForm({
               name="service"
               value={formData.service}
               onChange={handleChange}
-              className="w-full h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+              className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
             >
               {serviceList.map((service) => (
                 <option key={service} value={service}>
@@ -282,7 +282,7 @@ export function EstimateForm({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="est-date"
                 className="block text-sm font-semibold mb-1"
@@ -296,11 +296,12 @@ export function EstimateForm({
                 min={minDate}
                 value={formData.preferredDate}
                 onChange={handleChange}
-                className="w-full h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+                style={{ WebkitAppearance: "none" }}
+                className="block w-full min-w-0 max-w-full box-border appearance-none h-11 px-4 rounded-lg border border-neutral-300 bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="est-time"
                 className="block text-sm font-semibold mb-1"
@@ -312,7 +313,7 @@ export function EstimateForm({
                 name="preferredTime"
                 value={formData.preferredTime}
                 onChange={handleChange}
-                className="w-full h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
+                className="w-full min-w-0 max-w-full box-border h-11 px-4 rounded-lg border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
               >
                 {TIME_WINDOW_OPTIONS.map((slot) => (
                   <option key={slot} value={slot}>
