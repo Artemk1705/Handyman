@@ -16,11 +16,11 @@ function Navbar() {
           <div className="flex flex-row items-start">
             <Link href="/">
               <Image
-                className="pb-4 ml-4"
+                className="pb-4 ml-4 object-contain"
                 src="/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp"
-                alt="logo"
+                alt="Hritsev Remodel logo"
                 width={100}
-                height={150}
+                height={126}
               />
             </Link>
 

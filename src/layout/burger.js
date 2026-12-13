@@ -39,8 +39,9 @@ const Burger = () => {
           <Image
             src="/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp"
             width={52}
-            height={72}
-            alt="Logo"
+            height={65}
+            className="object-contain"
+            alt="Hritsev Remodel Logo"
           />
         </Link>
 
@@ -77,11 +78,11 @@ const Burger = () => {
           <div className="w-full flex justify-between items-center">
             <Link href="/">
               <Image
-                className="absolute top-1 left-1/2 -translate-x-1/2"
+                className="absolute top-1 left-1/2 -translate-x-1/2 object-contain"
                 src="/images/main-power-washing-handyman-hritsev-bright-fix-drive-way-washing-logo.webp"
                 width={57}
-                height={100}
-                alt="Logo"
+                height={72}
+                alt="Hritsev Remodel Logo"
               />
             </Link>
 

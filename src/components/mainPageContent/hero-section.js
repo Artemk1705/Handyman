@@ -1,27 +1,55 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ContactButton } from "../ui/contact-button";
 import { SITE_CONFIG } from "@/config/site";
 
 export function MainPageHero() {
+  const [mountVideo, setMountVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    const start = () => setMountVideo(true);
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(start, { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(start, 300);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="relative w-screen h-[95vh] md:h-[105vh] flex items-center justify-center overflow-hidden">
-      {/* Видео */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/images/hero-sections/general-sarasota-renovation-tampa.webp"
+      {/* Мгновенный фон для быстрого LCP */}
+      <img
+        src="/images/hero-sections/general-sarasota-renovation-tampa.webp"
+        alt="Home remodeling and renovation services from Tampa Bay to Sarasota and Venice, FL"
+        fetchPriority="high"
+        width={1536}
+        height={1024}
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
-      >
-        <source
-          src="https://brightfix.s3.us-east-2.amazonaws.com/main-full-hero-video-remodel-renovation-sarasota-tampa.mp4"
-          type="video/mp4"
-        />
-        Your browser does not support the video tag.
-      </video>
+      />
+
+      {/* Сжатое 720p fast-start видео (3.17 MB) с плавным появлением */}
+      {mountVideo && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          onCanPlay={() => setVideoReady(true)}
+          className={`absolute top-0 left-0 w-full h-full object-cover z-0 transition-opacity duration-700 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source
+            src="/videos/home-remodeling-handyman-sarasota-tampa-hero.mp4"
+            type="video/mp4"
+          />
+        </video>
+      )}
       {/* Затемнение */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent z-10" />
 

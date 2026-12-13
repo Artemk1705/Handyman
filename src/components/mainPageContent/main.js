@@ -21,7 +21,7 @@ const ReviewBlock = dynamic(
 
 export function Main() {
   return (
-    <div className="container">
+    <main className="container">
       <div className="main_content">
         <MainPageHero />
         <EstimateForm />
@@ -64,6 +64,6 @@ export function Main() {
         />
         <FaqSection items={HOME_FAQS} />
       </div>
-    </div>
+    </main>
   );
 }
