@@ -94,6 +94,13 @@ export function MainPageHero() {
               href="#estimate-form"
             />
             <ContactButton
+              type="sms"
+              variant="navblur"
+              text="TEXT A PHOTO"
+              href={SITE_CONFIG.smsHref}
+              className="min-[1400px]:hidden"
+            />
+            <ContactButton
               type="call"
               variant="navblur"
               text={`CALL ${SITE_CONFIG.phoneDisplay}`}

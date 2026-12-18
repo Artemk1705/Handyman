@@ -4,6 +4,7 @@ export const SITE_CONFIG = {
   location: "Sarasota, FL 34243",
   phoneDisplay: "(941) 312-1090",
   phoneHref: "tel:+19413121090",
+  smsHref: "sms:+19413121090",
   googleBusinessUrl: "https://share.google/pZzH5CP5GkG48B9vH",
   googleReviewUrl: "https://g.page/r/CdgrZZYtzxk0EAI/review",
   googleRating: "5.0",

@@ -1,5 +1,144 @@
 export const NEWS_POSTS = [
   {
+    slug: "project-spotlight-two-story-great-room-painting-lakewood-ranch",
+    title:
+      "Project Spotlight: Brightening a Two-Story Great Room & Curved Staircase in Lakewood Ranch",
+    excerpt:
+      "See how we transformed dated golden-yellow Mediterranean walls across a 20-foot vaulted living room, wall moulding, and curved staircase into a bright, modern Florida interior.",
+    date: "2026-12-18",
+    readTime: "4 min read",
+    category: "Project Spotlight",
+    serviceSlug: "texture-painting",
+    serviceName: "Interior / Exterior Painting",
+    image:
+      "/images/content-blocks/interior-painting-luxury-great-room-sarasota.webp",
+    imagePosition: "object-bottom",
+    projectImages: [
+      {
+        src: "/images/content-blocks/interior-painting-luxury-great-room-sarasota.webp",
+        alt: "Two-story great room and curved staircase interior painting before and after in Lakewood Ranch",
+        caption:
+          "Before & After: Two-story great room, decorative wall moulding, and foyer painted from dated golden beige to crisp modern off-white.",
+      },
+      {
+        src: "/images/content-blocks/interior-painting-lakefront-home-sarasota.webp",
+        alt: "Lakefront kitchen and bay window room interior repaint before and after in Sarasota",
+        caption:
+          "Before & After: Adjoining waterfront kitchen, tray ceiling, and sitting room refreshed with clean light greige walls and bright white trim.",
+      },
+    ],
+    sections: [
+      {
+        heading: "The Challenge: Tall Two-Story Walls & Strong Florida Sunlight",
+        text: "Many luxury homes built across Lakewood Ranch, Sarasota, and Bradenton in the 2000s still have warm yellow or Tuscan beige walls that make large open floor plans feel heavier and darker than they should. On this project, the great room featured 20-foot ceilings, tall picture-frame wall moulding, a curved foyer staircase, and a floor-to-ceiling marble and wood-slat fireplace accent wall that needed razor-sharp masking and careful cut lines.",
+      },
+      {
+        heading: "Full Floor Protection & Detailed Prep Before Opening a Paint Can",
+        text: "High-ceiling interior painting starts with protecting every surface below. We masked the travertine tile floors, stair railings, wood slats, fireplace surround, and furnishings, then patched nail holes, caulked hairline gaps along the wall moulding, and primed the deeper yellow sections so the new light neutral tone covered evenly with zero bleed-through.",
+      },
+      {
+        heading: "Choosing the Right Finish for Bright Open Floor Plans",
+        text: "Because tall Florida windows flood two-story rooms with direct daylight, sheen choice matters. We applied a high-hiding washable matte finish on the walls so light reflects softly without highlighting roller lines, paired with crisp satin white enamel on the picture-frame moulding, baseboards, window casings, and tray ceiling trim.",
+      },
+      {
+        heading: "The Result: A Brighter, Larger-Feeling Home Without Structural Remodeling",
+        text: "Replacing heavy yellow tones with a clean light neutral instantly highlighted the architecture of the home, making the curved staircase, marble fireplace, and lake views stand out. Interior painting remains one of the fastest, highest-impact upgrades for Florida homeowners looking to modernize an entire main living area in just a few days.",
+      },
+    ],
+  },
+  {
+    slug: "project-spotlight-oak-to-white-kitchen-cabinet-refinishing-sarasota",
+    title:
+      "Project Spotlight: Transforming Honey-Oak Kitchen Cabinets into a Crisp White Finish in Sarasota",
+    excerpt:
+      "Solid wood cabinet boxes do not always need demolition. Walk through our real Sarasota cabinet painting projects, from honey oak to crisp white and modern sage green.",
+    date: "2026-12-16",
+    readTime: "4 min read",
+    category: "Project Spotlight",
+    serviceSlug: "cabinets",
+    serviceName: "Cabinet Installation & Painting",
+    image:
+      "/images/content-blocks/kitchen-remodel-coastal-cabinets-island-sarasota.webp",
+    projectImages: [
+      {
+        src: "/images/content-blocks/kitchen-cabinet-painting-white-sarasota-tampa.webp",
+        alt: "Honey oak kitchen cabinets painted crisp white with matte black handles before and after",
+        caption:
+          "Before & After: Dated honey-oak cabinets refinished in smooth bright white enamel with new matte-black hardware.",
+      },
+      {
+        src: "/images/content-blocks/cabinets-painting-cabinets-installation.webp",
+        alt: "White kitchen cabinets painted modern sage green with brass hardware before and after",
+        caption:
+          "Before & After: Galley kitchen cabinets updated to modern coastal sage green with brushed brass pulls.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Why Keep Solid Cabinet Boxes When You Can Refinish Them",
+        text: "Across Sarasota, Bradenton, and Tampa Bay, many kitchens have sturdy wood cabinet boxes and stone countertops in great shape, held back only by dated orange honey-oak or dark cherry stain. Full replacement means weeks without a working kitchen and major demolition costs. Professional cabinet refinishing delivers a bright, modern kitchen in days while keeping your layout and countertops intact.",
+      },
+      {
+        heading: "Our Step-by-Step Prep for a Smooth, Durable Finish",
+        text: "Lasting cabinet paint comes down to preparation. We remove and label every door, drawer front, and hinge, thoroughly degrease all surfaces around the stove and pulls, sand away the old factory gloss, fill open grain or old hardware holes where needed, and apply a high-adhesion stain-blocking bonding primer so oak tannins never yellow through white paint.",
+      },
+      {
+        heading: "Cabinet-Grade Enamel & Modern Hardware Make All the Difference",
+        text: "Rather than standard wall paint that stays soft and chips around handles, we finish cabinets with hard-curing cabinet-grade enamel that wipes clean easily. Swapping dated knobs for crisp matte-black or brushed brass pulls completes the custom look and makes even an older galley or L-shaped kitchen feel brand new.",
+      },
+      {
+        heading: "Planning Your Own Kitchen Update in Sarasota or Tampa Bay",
+        text: "Whether you want timeless bright white, warm coastal cream, or a subtle sage green, we help homeowners choose durable finishes that pair cleanly with existing granite, quartz, and flooring. Reach out for an in-home walkthrough or text us a quick photo of your kitchen for a straightforward estimate.",
+      },
+    ],
+  },
+  {
+    slug: "custom-wall-moulding-and-porcelain-tile-upgrades-bradenton-sarasota",
+    title:
+      "High-Impact Interior Upgrades: Custom Wall Moulding & Bathroom Porcelain Tile in Bradenton & Sarasota",
+    excerpt:
+      "See two real recent projects that elevate everyday rooms fast: custom picture-frame wall moulding and a waterproof marble-look porcelain tile bathroom upgrade.",
+    date: "2026-12-14",
+    readTime: "4 min read",
+    category: "Finish Carpentry & Tile",
+    serviceSlug: "trim-moulding",
+    serviceName: "Doors, Trim & Baseboards",
+    image:
+      "/images/hero-sections/baseboards-sarasota-trim-moulding-tampa-installation-painting.webp",
+    projectImages: [
+      {
+        src: "/images/content-blocks/wall-moulding-wainscoting-trim-installation-sarasota.webp",
+        alt: "Custom decorative wall picture-frame moulding installation before and after in Sarasota",
+        caption:
+          "Before & After: Plain beige wall upgraded with custom-spaced picture-frame wall moulding, crisp caulked miters, and clean finish paint.",
+      },
+      {
+        src: "/images/content-blocks/bathroom-floor-tile-remodel-sarasota-tampa.webp",
+        alt: "Bathroom and laundry room marble-look porcelain plank floor tile installation before and after",
+        caption:
+          "Before & After: Outdated brown tile and worn flooring replaced with sleek light-gray marble porcelain planks and fresh white baseboards.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Custom Wall Moulding Adds Architectural Character in One to Two Days",
+        text: "Plain drywall rooms often feel flat even after a fresh coat of paint. Installing custom picture-frame wall moulding (wainscoting), upgraded 5-inch baseboards, and clean window casing adds instant depth and custom-home polish. On this project, we used laser layout lines so every panel balanced evenly around windows and electrical outlets, cut tight 45-degree miters, filled every nail hole, and painted the trim crisp white.",
+      },
+      {
+        heading: "Replacing Dated Bathroom & Laundry Floors with Modern Porcelain Tile",
+        text: "In wet areas like bathrooms and adjoining laundry rooms, older square ceramic tile with dark stained grout ages the entire space. Switching to large-format light-gray marble-look porcelain planks creates a clean, seamless flow right up to the glass walk-in shower while standing up to daily Florida humidity and splashes.",
+      },
+      {
+        heading: "Why Clean Transitions & Baseboards Matter Just as Much as the Tile",
+        text: "Homeowners immediately notice how a new floor meets doorways, shower curbs, and walls. Removing old baseboards prior to tile installation, keeping tight level grout lines, and installing fresh caulked trim afterward ensures the upgrade looks built-in from every angle instead of patched around existing woodwork.",
+      },
+      {
+        heading: "Combine Trim, Tile & Painting With One Local Crew",
+        text: "Instead of waiting on separate tile setters, finish carpenters, and painters, Hritsev Remodel LLC handles finish carpentry, flooring, tile, drywall, and painting under one roof across Bradenton, Lakewood Ranch, Sarasota, Venice, and Tampa Bay.",
+      },
+    ],
+  },
+  {
     slug: "best-waterproof-flooring-for-florida-homes",
     title:
       "Best Waterproof Flooring for Florida Homes: LVP vs. Tile in Tampa Bay & Sarasota",

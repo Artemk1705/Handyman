@@ -12,6 +12,14 @@ export function ThankYouConversion() {
     const fireConversion = () => {
       if (firedRef.current || typeof window.gtag !== "function") return false;
       firedRef.current = true;
+      try {
+        const stored = sessionStorage.getItem("hr_ec_user_data");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          window.gtag("set", "user_data", parsed);
+          sessionStorage.removeItem("hr_ec_user_data");
+        }
+      } catch {}
       window.gtag("event", "conversion", {
         send_to: SITE_CONFIG.googleAdsFormConversion,
       });

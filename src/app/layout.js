@@ -220,7 +220,7 @@ export default function RootLayout({ children }) {
             function gtag(){window.dataLayer.push(arguments);}
             window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', 'AW-18199502292');
+            gtag('config', 'AW-18199502292', { allow_enhanced_conversions: true });
           `}
         </Script>
 

@@ -88,7 +88,7 @@ export default async function PostPage({ params }) {
               src={post.image}
               alt={post.title}
               fill
-              className="object-cover"
+              className={`object-cover ${post.imagePosition || "object-center"}`}
             />
           </div>
 
@@ -109,6 +109,39 @@ export default async function PostPage({ params }) {
             <p className="text-base sm:text-lg text-neutral-700 leading-relaxed mb-8 pb-6 border-b border-neutral-200">
               {post.excerpt}
             </p>
+
+            {post.projectImages?.length ? (
+              <div className="mb-10">
+                <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide mb-4 text-[#112e4d]">
+                  Real Project Before &amp; After
+                </h2>
+                <div
+                  className={`grid grid-cols-1 ${
+                    post.projectImages.length > 1 ? "md:grid-cols-2" : ""
+                  } gap-6`}
+                >
+                  {post.projectImages.map((img, idx) => (
+                    <figure
+                      key={idx}
+                      className="bg-neutral-50 rounded-xl border border-neutral-200 overflow-hidden shadow-sm"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        width={864}
+                        height={1152}
+                        className="w-full h-auto object-cover"
+                      />
+                      {img.caption ? (
+                        <figcaption className="p-3.5 text-xs sm:text-sm text-neutral-600 leading-snug">
+                          {img.caption}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             <div className="space-y-8">
               {post.sections.map((section, idx) => (

@@ -41,7 +41,7 @@ export default function PostsPage() {
                     src={post.image}
                     alt={post.title}
                     fill
-                    className="object-cover"
+                    className={`object-cover ${post.imagePosition || "object-center"}`}
                   />
                   <span className="absolute top-3 left-3 company-yellow-bg company-blue-text text-xs font-bold uppercase px-2.5 py-1 rounded-full shadow">
                     {post.category}

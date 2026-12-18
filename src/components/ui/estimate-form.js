@@ -24,6 +24,30 @@ function resolveDefaultService(defaultService) {
   return match || defaultService;
 }
 
+function buildEnhancedConversionUserData(formData) {
+  const userData = {};
+  const email = formData.email?.trim().toLowerCase();
+  if (email) userData.email = email;
+
+  const digits = (formData.phone || "").replace(/\D/g, "");
+  if (digits.length === 10) {
+    userData.phone_number = `+1${digits}`;
+  } else if (digits.length === 11 && digits.startsWith("1")) {
+    userData.phone_number = `+${digits}`;
+  } else if (digits.length >= 7) {
+    userData.phone_number = `+${digits}`;
+  }
+
+  const nameParts = (formData.name || "").trim().split(/\s+/).filter(Boolean);
+  const address = { region: "FL", country: "US" };
+  if (nameParts[0]) address.first_name = nameParts[0];
+  if (nameParts.length > 1) address.last_name = nameParts.slice(1).join(" ");
+  if (formData.city?.trim()) address.city = formData.city.trim();
+  userData.address = address;
+
+  return userData;
+}
+
 export function EstimateForm({
   defaultService = "",
   defaultCity = "",
@@ -131,6 +155,15 @@ export function EstimateForm({
         );
       }
 
+      const enhancedUserData = buildEnhancedConversionUserData(formData);
+      window.gtag?.("set", "user_data", enhancedUserData);
+      try {
+        sessionStorage.setItem(
+          "hr_ec_user_data",
+          JSON.stringify(enhancedUserData)
+        );
+      } catch {}
+
       window.gtag?.("event", "generate_lead", {
         event_category: "estimate_form",
         event_label: formData.service || "general",
@@ -171,13 +204,21 @@ export function EstimateForm({
           </h2>
           <p className="text-sm sm:text-base text-neutral-600">
             Tell us what you need done and we&apos;ll reach out fast with a
-            free estimate. Prefer to talk now? Call{" "}
+            free estimate. Prefer to talk or send photos?{" "}
             <a
               href={SITE_CONFIG.phoneHref}
               onClick={handlePhoneConversion}
               className="font-bold underline company-blue-text"
             >
-              {SITE_CONFIG.phoneDisplay}
+              Call {SITE_CONFIG.phoneDisplay}
+            </a>{" "}
+            or{" "}
+            <a
+              href={SITE_CONFIG.smsHref}
+              onClick={handlePhoneConversion}
+              className="font-bold underline company-blue-text"
+            >
+              Text Us a Photo
             </a>
             .
           </p>

@@ -69,6 +69,20 @@ export const HERO_IMAGES = {
     "/images/content-blocks/siding-painting-trim-hardboards-renovation-remodel.webp",
   flooring3:
     "/images/content-blocks/tiling-floors-tile-flooring-laminate-hardwood.webp",
+  kitchenCoastal:
+    "/images/content-blocks/kitchen-remodel-coastal-cabinets-island-sarasota.webp",
+  greatRoomPaint:
+    "/images/content-blocks/interior-painting-luxury-great-room-sarasota.webp",
+  lakefrontPaint:
+    "/images/content-blocks/interior-painting-lakefront-home-sarasota.webp",
+  cabpaintWhite:
+    "/images/content-blocks/kitchen-cabinet-painting-white-sarasota-tampa.webp",
+  bathTile:
+    "/images/content-blocks/bathroom-floor-tile-remodel-sarasota-tampa.webp",
+  wallMoulding:
+    "/images/content-blocks/wall-moulding-wainscoting-trim-installation-sarasota.webp",
+  porchDeck:
+    "/images/content-blocks/porch-deck-carpentry-railing-rebuild-sarasota.webp",
   tilingHero:
     "/images/hero-sections/tiling-sarasota-bathroom-remodel-flooring-tampa-renovation.webp",
   trimDrywall:
