@@ -88,38 +88,26 @@ export function MainPageHero() {
         >
           <a
             href="#reviews"
-            className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-1.5 rounded-full bg-[#112e4d]/90 border border-[#f4a245]/60 text-white text-xs sm:text-sm font-semibold hover:bg-[#112e4d] transition mb-5 shadow-md"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#112e4d]/85 border border-[#f4a245]/50 text-white text-xs sm:text-sm font-semibold hover:bg-[#112e4d] transition mb-5"
           >
-            <span className="text-[#f4a245] tracking-tight">★★★★★</span>
+            <span className="text-[#f4a245]">★★★★★</span>
             <span>
-              {SITE_CONFIG.googleRating} ({SITE_CONFIG.googleReviewCount} Google
+              {SITE_CONFIG.googleRating} ({SITE_CONFIG.googleReviewCount}{" "}
               Reviews)
-            </span>
-            <span className="text-white/40 hidden sm:inline">•</span>
-            <span className="text-[#f4a245] underline underline-offset-2">
-              Read Reviews
             </span>
           </a>
           <div className="mb-6 sm:mb-8 flex flex-wrap gap-3 sm:gap-4 justify-center xl:justify-start w-full">
-            <ContactButton
-              type="estimate"
-              variant="navblur"
-              text="GET ESTIMATE"
-              href="#estimate-form"
-            />
-            <ContactButton
-              type="sms"
-              variant="navblur"
-              text="TEXT A PHOTO"
-              href={SITE_CONFIG.smsHref}
-              className="min-[1400px]:hidden"
-            />
             <ContactButton
               type="call"
               variant="navblur"
               text={`CALL ${SITE_CONFIG.phoneDisplay}`}
               href={SITE_CONFIG.phoneHref}
-              className="hidden min-[1400px]:inline-block"
+            />
+            <ContactButton
+              type="estimate"
+              variant="navblur"
+              text="GET ESTIMATE"
+              href="#estimate-form"
             />
           </div>
           <h1 className="font-header company-yellow text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase text-shadow-lg">

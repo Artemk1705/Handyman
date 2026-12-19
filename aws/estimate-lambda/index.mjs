@@ -1,8 +1,18 @@
-import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+import {
+  SESClient,
+  SendEmailCommand,
+  SendRawEmailCommand,
+} from "@aws-sdk/client-ses";
 
 const ses = new SESClient({
   region: process.env.AWS_REGION || "us-east-2",
 });
+
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
 
 function jsonResponse(statusCode, payload) {
   const headers = {
@@ -29,6 +39,76 @@ function escapeHtml(value = "") {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function sanitizeFilename(name = "project-photo.jpg", idx = 1) {
+  const cleaned = String(name)
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .slice(0, 80);
+  return cleaned || `project-photo-${idx}.jpg`;
+}
+
+function wrapBase64(b64 = "") {
+  return String(b64).replace(/(.{76})/g, "$1\r\n");
+}
+
+function encodeSubject(subject) {
+  return `=?UTF-8?B?${Buffer.from(subject, "utf8").toString("base64")}?=`;
+}
+
+function buildRawMimeEmail({
+  from,
+  to,
+  replyTo,
+  subject,
+  textBody,
+  htmlBody,
+  photos,
+}) {
+  const mixedBoundary = `----=_Mixed_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  const altBoundary = `----=_Alt_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
+  const lines = [
+    `From: ${from}`,
+    `To: ${to}`,
+    ...(replyTo ? [`Reply-To: ${replyTo}`] : []),
+    `Subject: ${encodeSubject(subject)}`,
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/mixed; boundary="${mixedBoundary}"`,
+    "",
+    `--${mixedBoundary}`,
+    `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+    "",
+    `--${altBoundary}`,
+    'Content-Type: text/plain; charset="UTF-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    wrapBase64(Buffer.from(textBody, "utf8").toString("base64")),
+    "",
+    `--${altBoundary}`,
+    'Content-Type: text/html; charset="UTF-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    wrapBase64(Buffer.from(htmlBody, "utf8").toString("base64")),
+    "",
+    `--${altBoundary}--`,
+  ];
+
+  photos.forEach((photo, idx) => {
+    const filename = sanitizeFilename(photo.name, idx + 1);
+    lines.push(
+      "",
+      `--${mixedBoundary}`,
+      `Content-Type: ${photo.type}; name="${filename}"`,
+      `Content-Disposition: attachment; filename="${filename}"`,
+      "Content-Transfer-Encoding: base64",
+      "",
+      wrapBase64(photo.data)
+    );
+  });
+
+  lines.push("", `--${mixedBoundary}--`, "");
+  return Buffer.from(lines.join("\r\n"), "utf8");
 }
 
 export const handler = async (event) => {
@@ -73,6 +153,24 @@ export const handler = async (event) => {
       });
     }
 
+    const validPhotos = Array.isArray(body.photos)
+      ? body.photos
+          .slice(0, 3)
+          .filter(
+            (p) =>
+              p &&
+              typeof p.data === "string" &&
+              p.data.length > 0 &&
+              p.data.length <= 2_200_000 &&
+              ALLOWED_IMAGE_TYPES.has(String(p.type || "image/jpeg"))
+          )
+          .map((p, i) => ({
+            name: sanitizeFilename(p.name, i + 1),
+            type: String(p.type || "image/jpeg"),
+            data: p.data.replace(/\s+/g, ""),
+          }))
+      : [];
+
     const toEmail = process.env.LEAD_TO_EMAIL;
     const fromEmail = process.env.LEAD_FROM_EMAIL || toEmail;
 
@@ -83,7 +181,9 @@ export const handler = async (event) => {
       });
     }
 
-    const subject = `New Free Estimate Lead: ${name} (${service || "Home Improvement"})`;
+    const subject = `New Free Estimate Lead: ${name} (${service || "Home Improvement"})${
+      validPhotos.length ? ` [${validPhotos.length} Photo${validPhotos.length > 1 ? "s" : ""}]` : ""
+    }`;
 
     const textBody = [
       "New Estimate Request — Hritsev Remodel",
@@ -96,6 +196,7 @@ export const handler = async (event) => {
       `Preferred Date: ${preferredDate || "Flexible / Not specified"}`,
       `Preferred Time: ${preferredTime || "Flexible / Anytime"}`,
       `Details: ${details || "None"}`,
+      `Attached Photos: ${validPhotos.length}`,
       `Page: ${pageUrl || "Website"}`,
       `Submitted (UTC): ${new Date().toISOString()}`,
     ].join("\n");
@@ -112,6 +213,7 @@ export const handler = async (event) => {
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Preferred Date</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(preferredDate || "Flexible / Not specified")}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Preferred Time</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(preferredTime || "Flexible / Anytime")}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Details</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(details || "None")}</td></tr>
+          <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Attached Photos</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${validPhotos.length ? `${validPhotos.length} photo(s) attached below` : "None"}</td></tr>
           <tr><td style="padding: 8px;"><strong>Source Page</strong></td><td style="padding: 8px;">${escapeHtml(pageUrl || "Website")}</td></tr>
         </table>
       </div>
@@ -119,20 +221,40 @@ export const handler = async (event) => {
 
     const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    await ses.send(
-      new SendEmailCommand({
-        Source: fromEmail,
-        Destination: { ToAddresses: [toEmail] },
-        ReplyToAddresses: isEmailValid ? [email] : undefined,
-        Message: {
-          Subject: { Data: subject, Charset: "UTF-8" },
-          Body: {
-            Text: { Data: textBody, Charset: "UTF-8" },
-            Html: { Data: htmlBody, Charset: "UTF-8" },
+    if (validPhotos.length > 0) {
+      const rawMessage = buildRawMimeEmail({
+        from: fromEmail,
+        to: toEmail,
+        replyTo: isEmailValid ? email : undefined,
+        subject,
+        textBody,
+        htmlBody,
+        photos: validPhotos,
+      });
+
+      await ses.send(
+        new SendRawEmailCommand({
+          Source: fromEmail,
+          Destinations: [toEmail],
+          RawMessage: { Data: rawMessage },
+        })
+      );
+    } else {
+      await ses.send(
+        new SendEmailCommand({
+          Source: fromEmail,
+          Destination: { ToAddresses: [toEmail] },
+          ReplyToAddresses: isEmailValid ? [email] : undefined,
+          Message: {
+            Subject: { Data: subject, Charset: "UTF-8" },
+            Body: {
+              Text: { Data: textBody, Charset: "UTF-8" },
+              Html: { Data: htmlBody, Charset: "UTF-8" },
+            },
           },
-        },
-      })
-    );
+        })
+      );
+    }
 
     return jsonResponse(200, { ok: true });
   } catch (error) {

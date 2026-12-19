@@ -11,8 +11,7 @@ export const NEWS_POSTS = [
     serviceSlug: "texture-painting",
     serviceName: "Interior / Exterior Painting",
     image:
-      "/images/content-blocks/interior-painting-luxury-great-room-sarasota.webp",
-    imagePosition: "object-bottom",
+      "/images/cities/lakewood-ranch-fl-home-remodeling-handyman.webp",
     projectImages: [
       {
         src: "/images/content-blocks/interior-painting-luxury-great-room-sarasota.webp",

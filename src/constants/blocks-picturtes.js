@@ -83,6 +83,12 @@ export const HERO_IMAGES = {
     "/images/content-blocks/wall-moulding-wainscoting-trim-installation-sarasota.webp",
   porchDeck:
     "/images/content-blocks/porch-deck-carpentry-railing-rebuild-sarasota.webp",
+  flooringFullRoom:
+    "/images/content-blocks/flooring-full-room-lvp-replacement-sarasota.webp",
+  compositeDeck:
+    "/images/content-blocks/composite-deck-steps-carpentry-sarasota.webp",
+  waterfrontStairs:
+    "/images/content-blocks/waterfront-composite-stairs-railing-sarasota.webp",
   tilingHero:
     "/images/hero-sections/tiling-sarasota-bathroom-remodel-flooring-tampa-renovation.webp",
   trimDrywall:

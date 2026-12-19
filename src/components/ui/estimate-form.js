@@ -24,6 +24,63 @@ function resolveDefaultService(defaultService) {
   return match || defaultService;
 }
 
+const MAX_PHOTOS = 3;
+const MAX_IMAGE_DIMENSION = 1280;
+
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read image file."));
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onerror = () => {
+        if (file.size <= 1.5 * 1024 * 1024) {
+          const dataUrl = String(reader.result || "");
+          const base64 = dataUrl.split(",")[1] || "";
+          resolve({
+            name: file.name || "project-photo.jpg",
+            type: file.type || "image/jpeg",
+            data: base64,
+            preview: dataUrl,
+          });
+        } else {
+          reject(new Error("Unsupported or oversized image format."));
+        }
+      };
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
+          if (width >= height) {
+            height = Math.round((height * MAX_IMAGE_DIMENSION) / width);
+            width = MAX_IMAGE_DIMENSION;
+          } else {
+            width = Math.round((width * MAX_IMAGE_DIMENSION) / height);
+            height = MAX_IMAGE_DIMENSION;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        const base64 = dataUrl.split(",")[1] || "";
+        const safeBase = (file.name || "project-photo")
+          .replace(/\.[^.]+$/, "")
+          .replace(/[^a-zA-Z0-9_-]/g, "_");
+        resolve({
+          name: `${safeBase}.jpg`,
+          type: "image/jpeg",
+          data: base64,
+          preview: dataUrl,
+        });
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function buildEnhancedConversionUserData(formData) {
   const userData = {};
   const email = formData.email?.trim().toLowerCase();
@@ -73,6 +130,9 @@ export function EstimateForm({
   });
 
   const [minDate, setMinDate] = useState("");
+  const [photos, setPhotos] = useState([]);
+  const [photoError, setPhotoError] = useState("");
+  const [isProcessingPhotos, setIsProcessingPhotos] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -87,6 +147,49 @@ export function EstimateForm({
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handlePhotoChange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+
+    setPhotoError("");
+    const remainingSlots = MAX_PHOTOS - photos.length;
+    if (remainingSlots <= 0) {
+      setPhotoError(`You can attach up to ${MAX_PHOTOS} photos.`);
+      return;
+    }
+
+    const selected = files.slice(0, remainingSlots);
+    if (files.length > remainingSlots) {
+      setPhotoError(`Only the first ${MAX_PHOTOS} photos were added.`);
+    }
+
+    setIsProcessingPhotos(true);
+    try {
+      const processed = [];
+      for (const file of selected) {
+        if (!file.type.startsWith("image/")) {
+          setPhotoError("Please select image files only (JPG, PNG, WebP).");
+          continue;
+        }
+        const compressed = await compressImageFile(file);
+        processed.push(compressed);
+      }
+      if (processed.length) {
+        setPhotos((prev) => [...prev, ...processed].slice(0, MAX_PHOTOS));
+      }
+    } catch {
+      setPhotoError("Could not process one of the photos. Try JPG or PNG.");
+    } finally {
+      setIsProcessingPhotos(false);
+    }
+  };
+
+  const handleRemovePhoto = (indexToRemove) => {
+    setPhotos((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+    setPhotoError("");
   };
 
   const handlePhoneConversion = () => {
@@ -143,6 +246,7 @@ export function EstimateForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          photos: photos.map(({ name, type, data }) => ({ name, type, data })),
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
         }),
       });
@@ -187,7 +291,7 @@ export function EstimateForm({
   return (
     <section
       id="estimate-form"
-      className="w-screen bg-neutral-100 py-14 pb-20 sm:pb-14 px-4 scroll-mt-24"
+      className="w-full bg-neutral-100 py-14 pb-20 sm:pb-14 px-4 scroll-mt-24"
     >
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-neutral-200 p-5 sm:p-10 company-blue-text overflow-hidden">
         <div className="text-center mb-8">
@@ -203,22 +307,14 @@ export function EstimateForm({
             {title}
           </h2>
           <p className="text-sm sm:text-base text-neutral-600">
-            Tell us what you need done and we&apos;ll reach out fast with a
-            free estimate. Prefer to talk or send photos?{" "}
+            Tell us what you need done (you can also attach project photos
+            below) or{" "}
             <a
               href={SITE_CONFIG.phoneHref}
               onClick={handlePhoneConversion}
               className="font-bold underline company-blue-text"
             >
               Call {SITE_CONFIG.phoneDisplay}
-            </a>{" "}
-            or{" "}
-            <a
-              href={SITE_CONFIG.smsHref}
-              onClick={handlePhoneConversion}
-              className="font-bold underline company-blue-text"
-            >
-              Text Us a Photo
             </a>
             .
           </p>
@@ -405,6 +501,72 @@ export function EstimateForm({
               placeholder="Briefly describe what needs repair, painting, flooring, or installation..."
               className="w-full p-3 rounded-lg border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#112e4d]"
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="est-photos"
+              className="block text-sm font-semibold mb-1"
+            >
+              Attach Project Photos (optional, up to {MAX_PHOTOS})
+            </label>
+            <label
+              htmlFor="est-photos"
+              className={`flex flex-col items-center justify-center w-full py-4 px-4 rounded-xl border-2 border-dashed border-neutral-300 bg-neutral-50 hover:bg-neutral-100 transition text-center ${
+                photos.length >= MAX_PHOTOS
+                  ? "opacity-50 pointer-events-none"
+                  : "cursor-pointer"
+              }`}
+            >
+              <span className="text-sm font-semibold company-blue-text">
+                {isProcessingPhotos
+                  ? "Optimizing photos..."
+                  : photos.length >= MAX_PHOTOS
+                  ? `Maximum ${MAX_PHOTOS} photos attached`
+                  : "+ Attach Photos from Phone or Computer"}
+              </span>
+              <span className="text-xs text-neutral-500 mt-0.5">
+                Helps us give a faster, more accurate estimate (JPG, PNG)
+              </span>
+              <input
+                id="est-photos"
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={photos.length >= MAX_PHOTOS || isProcessingPhotos}
+                onChange={handlePhotoChange}
+                className="hidden"
+              />
+            </label>
+
+            {photoError ? (
+              <p className="text-xs text-red-600 mt-1.5">{photoError}</p>
+            ) : null}
+
+            {photos.length > 0 ? (
+              <div className="grid grid-cols-3 gap-3 mt-3">
+                {photos.map((photo, idx) => (
+                  <div
+                    key={`${photo.name}-${idx}`}
+                    className="relative rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100 aspect-square"
+                  >
+                    <img
+                      src={photo.preview}
+                      alt={photo.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRemovePhoto(idx)}
+                      aria-label={`Remove ${photo.name}`}
+                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs font-bold flex items-center justify-center hover:bg-black cursor-pointer"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           {errorMessage ? (

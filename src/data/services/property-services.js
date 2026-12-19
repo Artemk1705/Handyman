@@ -51,7 +51,7 @@ export const PAINTING_CONTENT = {
       text: "For exterior painting, preparation is one of the most important parts of the process. We pressure wash the home to remove dust, dirt, mildew, and loose debris before painting begins. We also inspect exterior surfaces for cracks, peeling paint, and damaged areas, then repair visible imperfections so the new paint can bond properly and protect the home against Florida heat, humidity, rain, and daily outdoor exposure.",
     },
     {
-      image: HERO_IMAGES.lakefrontPaint,
+      image: HERO_IMAGES.painting4,
       title: "Interior Painting and Texture Restoration",
       text: "Inside the home, we prepare walls and ceilings by repairing holes, cracks, dents, and uneven areas before applying paint. If the existing texture is damaged, patchy, or inconsistent, we restore it so the surface blends naturally with the surrounding area. This helps avoid visible repair marks and gives the room a cleaner, smoother, more finished appearance after painting.",
     },
@@ -61,7 +61,7 @@ export const PAINTING_CONTENT = {
       text: "Painting over damaged texture often makes imperfections more noticeable instead of hiding them. Uneven patches, old repairs, nail holes, water damage, and cracked surfaces can show through fresh paint if they are not corrected first. Proper texture repair creates a better foundation for painting and helps the final finish look consistent across the entire wall or ceiling.",
     },
     {
-      image: HERO_IMAGES.expainting2,
+      image: HERO_IMAGES.lakefrontPaint,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides detailed texture and painting services with careful preparation, clean workmanship, and attention to every surface. From pressure washing exterior walls to repairing interior holes and restoring damaged texture, we focus on the steps that make the final result stronger, cleaner, and more professional.",
     },
@@ -76,22 +76,22 @@ export const FLOORING_CONTENT = {
   backgroundImage: HERO_IMAGES.flooring,
   sections: [
     {
-      image: HERO_IMAGES.flooring1,
+      image: HERO_IMAGES.flooringFullRoom,
       title: "Upgrade the Look and Feel of Your Home",
       text: "New flooring can completely change how your home looks, feels, and functions every day. Professionally installed floors create a cleaner, more modern appearance while improving comfort, durability, and long-term value. Whether you are updating one room or renovating several areas, quality flooring helps make the entire space feel more finished and inviting.",
     },
     {
-      image: HERO_IMAGES.flooring3,
+      image: HERO_IMAGES.flooring1,
       title: "Flooring Options We Install",
       text: "We install laminate, vinyl, hardwood, and other popular flooring materials with careful preparation and precise fitting. Every project starts with attention to the surface, layout, transitions, and edges to make sure the final result looks clean and performs well. Our goal is to create flooring that feels solid, looks polished, and holds up to everyday use.",
     },
     {
-      image: HERO_IMAGES.bathTile,
+      image: HERO_IMAGES.flooring3,
       title: "When It’s Time to Replace Flooring",
       text: "Old or damaged flooring can make a home feel worn, uneven, or outdated. Scratches, stains, lifting boards, soft spots, gaps, water damage, and difficult-to-clean surfaces are all signs that replacement may be the best option. Installing new flooring can improve both the appearance of your home and the way each room functions.",
     },
     {
-      image: HERO_IMAGES.tilingHero,
+      image: HERO_IMAGES.bathTile,
       title: "Professional Installation Matters",
       text: "Flooring needs to be installed correctly to look good and last. Poor preparation, uneven cuts, weak seams, or rushed installation can lead to problems over time. We focus on accurate measurements, clean edges, secure placement, and smooth transitions so your new floors have a professional finish from wall to wall.",
     },
@@ -192,25 +192,25 @@ export const CARPENTRY_FRAMING_CONTENT = {
     },
 
     {
-      image: HERO_IMAGES.wallMoulding,
+      image: HERO_IMAGES.compositeDeck,
       title: "Professional Carpentry and Framing Services",
       text: "We provide framing and carpentry services for remodeling projects, room updates, structural improvements, trim work, custom features, repairs, and general construction needs. Every project is completed with careful planning and attention to detail.\n\nProper framing creates stability and support for walls, ceilings, doors, and other structural elements, while finish carpentry helps complete the space with clean and professional visual details.",
     },
 
     {
-      image: HERO_IMAGES.carpentry1,
+      image: HERO_IMAGES.waterfrontStairs,
       title: "When Carpentry or Framing Work Is Needed",
       text: "Damaged wood, aging structures, uneven framing, unfinished spaces, and remodeling projects are common reasons homeowners need professional carpentry or framing services. Poor construction or older materials can affect both appearance and long-term durability.\n\nUpdating framing or adding custom carpentry work can improve structural support, functionality, organization, and the overall appearance of your interior spaces.",
     },
 
     {
-      image: HERO_IMAGES.closet,
+      image: HERO_IMAGES.wallMoulding,
       title: "Precision and Attention to Detail Matter",
       text: "Successful carpentry work requires accurate cuts, level installation, secure fastening, and careful alignment throughout the project. Small mistakes during framing or finish work can create visible problems later during drywall, flooring, trim, or cabinet installation.\n\nWe focus on precise workmanship, clean construction methods, and detailed finishing work to ensure every project looks professional and performs reliably over time.",
     },
 
     {
-      image: HERO_IMAGES.doors,
+      image: HERO_IMAGES.closet,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides dependable carpentry and framing services with a strong focus on quality craftsmanship and professional results. We approach every project with attention to structure, detail, and long-term durability instead of rushed construction.\n\nOur goal is to create strong, clean, and visually polished results that improve both the functionality and appearance of your home while delivering reliable service from start to finish.",
     },
@@ -318,13 +318,13 @@ export const TRIM_MOULDING_CONTENT = {
     },
 
     {
-      image: HERO_IMAGES.lakefrontPaint,
+      image: HERO_IMAGES.flooring2,
       title: "Attention to Detail Makes the Difference",
       text: "Trim and moulding installation requires precision because even small mistakes can become highly visible after painting and finishing. Uneven spacing, rough joints, or poor alignment can reduce the overall appearance of the entire room.\n\nWe focus on smooth transitions, sharp corners, secure installation, and detailed finishing work to ensure every section of trim looks clean, balanced, and professionally completed.",
     },
 
     {
-      image: HERO_IMAGES.flooring1,
+      image: HERO_IMAGES.remodel1,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable trim and moulding installation services with a strong focus on craftsmanship, clean workmanship, and lasting quality. We take the time to properly measure, install, and finish every detail with care.\n\nOur goal is to create polished interior finishes that improve the style, comfort, and overall appearance of your home while delivering dependable service from start to finish.",
     },

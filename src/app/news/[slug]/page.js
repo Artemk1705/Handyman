@@ -66,13 +66,13 @@ export default async function PostPage({ params }) {
   };
 
   return (
-    <main className="w-screen bg-neutral-100 company-blue-text">
+    <main className="w-full overflow-x-hidden bg-neutral-100 company-blue-text">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <article className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
+      <article className="max-w-4xl mx-auto px-4 py-8 sm:py-14">
         <div className="mb-6">
           <Link
             href="/news"
@@ -83,7 +83,7 @@ export default async function PostPage({ params }) {
         </div>
 
         <div className="bg-white rounded-2xl shadow-lg border border-neutral-200 overflow-hidden">
-          <div className="relative h-64 sm:h-96 w-full bg-neutral-200">
+          <div className="relative h-52 sm:h-80 md:h-96 w-full bg-neutral-200">
             <Image
               src={post.image}
               alt={post.title}
@@ -92,7 +92,7 @@ export default async function PostPage({ params }) {
             />
           </div>
 
-          <div className="p-6 sm:p-10">
+          <div className="p-5 sm:p-10">
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold mb-4">
               <span className="company-yellow-bg company-blue-text uppercase px-3 py-1 rounded-full">
                 {post.category}
@@ -102,7 +102,7 @@ export default async function PostPage({ params }) {
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-bold leading-tight mb-6 text-[#112e4d]">
+            <h1 className="text-xl sm:text-3xl md:text-4xl font-bold leading-tight mb-5 text-[#112e4d] break-words">
               {post.title}
             </h1>
 
@@ -168,7 +168,7 @@ export default async function PostPage({ params }) {
               </div>
               <Link
                 href={`/services/${post.serviceSlug}`}
-                className="px-5 py-3 rounded-xl company-blue-bg text-white font-bold uppercase text-xs sm:text-sm whitespace-nowrap hover:opacity-95 transition"
+                className="w-full sm:w-auto text-center px-5 py-3 rounded-xl company-blue-bg text-white font-bold uppercase text-xs sm:text-sm whitespace-nowrap hover:opacity-95 transition"
               >
                 View Service Page
               </Link>

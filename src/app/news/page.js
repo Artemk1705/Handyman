@@ -14,13 +14,13 @@ export const metadata = {
 
 export default function PostsPage() {
   return (
-    <main className="w-screen bg-neutral-100 company-blue-text">
-      <section className="max-w-6xl mx-auto px-4 py-14 sm:py-16">
-        <div className="text-center mb-12">
+    <main className="w-full overflow-x-hidden bg-neutral-100 company-blue-text">
+      <section className="max-w-6xl mx-auto px-4 py-8 sm:py-14">
+        <div className="text-center mb-8 sm:mb-12">
           <span className="inline-block company-yellow-bg company-blue-text text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
             Tampa Bay, Sarasota &amp; Venice Blog
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold uppercase mb-3">
+          <h1 className="text-2xl sm:text-4xl font-bold uppercase mb-3 leading-tight">
             Remodeling Tips &amp; Project Guides
           </h1>
           <p className="text-neutral-600 max-w-2xl mx-auto text-sm sm:text-base">
@@ -49,7 +49,7 @@ export default function PostsPage() {
                 </div>
               </Link>
 
-              <div className="p-6 flex flex-col flex-1">
+              <div className="p-5 sm:p-6 flex flex-col flex-1">
                 <div className="text-xs text-neutral-500 mb-2">
                   {post.date} &middot; {post.readTime}
                 </div>
