@@ -50,18 +50,14 @@ export default async function CityPage({ params }) {
     CITY_IMAGES[city] ||
     "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
-  const section1 = sections?.slice(0, 1);
-  const section2 = sections?.slice(1, 2);
-  const section3 = sections?.slice(2);
+  const allSections = sections || [];
 
   return (
     <div className="city-page">
       <CityHeroSection title={title} backgroundImage={backgroundImage} />
-      <SectionList sections={section1} />
-      <ReviewBlock />
       <EstimateForm defaultCity={title} />
-      <SectionList sections={section2} />
-      <SectionList sections={section3} />
+      <ReviewBlock />
+      <SectionList sections={allSections} />
       <MainServices />
       <AreasService />
       <PreviewSection

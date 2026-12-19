@@ -55,22 +55,17 @@ export default async function ServicePage({ params }) {
     HERO_IMAGES[slug] ||
     "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
-  const section1 = content.sections?.slice(0, 2);
-  const section2 = content.sections?.slice(2, 4);
-  const section3 = content.sections?.slice(4);
+  const allSections = content.sections || [];
 
   return (
     <>
       <HeroSection title={content.title} backgroundImage={backgroundImage} />
 
-      <SectionList sections={section1} />
+      <EstimateForm defaultService={content.title} />
 
       <ReviewBlock />
 
-      <EstimateForm defaultService={content.title} />
-
-      <SectionList sections={section2} />
-      <SectionList sections={section3} />
+      <SectionList sections={allSections} />
 
       <FaqSection
         items={getServiceFaqs(slug, content.title)}

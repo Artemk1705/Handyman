@@ -23,19 +23,15 @@ export default function ServicesMainPage() {
     HERO_IMAGES["services"] ||
     "/images/hero-sections/general-sarasota-renovation-tampa.webp";
 
-  const section1 = content.sections?.slice(0, 2);
-  const section2 = content.sections?.slice(2, 4);
-  const section3 = content.sections?.slice(4);
+  const allSections = content.sections || [];
 
   return (
     <>
       <HeroSection title={content.title} backgroundImage={backgroundImage} />
-      <SectionList sections={section1} />
-      <ReviewBlock />
       <EstimateForm />
+      <ReviewBlock />
+      <SectionList sections={allSections} />
       <MainServices />
-      <SectionList sections={section2} />
-      <SectionList sections={section3} />
       <ConclusionSection text={content.conclusion} />
     </>
   );
