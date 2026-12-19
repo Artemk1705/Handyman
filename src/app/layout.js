@@ -19,6 +19,7 @@ import Script from "next/script";
 import Navbar from "@/layout/navbar";
 import Footer from "@/layout/footer";
 import { PromoBanner } from "@/components/ui/promo-banner";
+import { MobileStickyBar } from "@/components/ui/mobile-sticky-bar";
 
 export const viewport = {
   width: "device-width",
@@ -180,7 +181,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased pb-16 lg:pb-0`}
       >
 
         {/* OpenAI Ads Pixel */}
@@ -242,6 +243,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         {children}
         <Footer />
+        <MobileStickyBar />
       </body>
     </html>
   );

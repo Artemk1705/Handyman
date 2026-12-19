@@ -57,17 +57,17 @@ export default async function CityPage({ params }) {
   return (
     <div className="city-page">
       <CityHeroSection title={title} backgroundImage={backgroundImage} />
+      <SectionList sections={section1} />
+      <ReviewBlock />
       <EstimateForm defaultCity={title} />
+      <SectionList sections={section2} />
+      <SectionList sections={section3} />
+      <MainServices />
+      <AreasService />
       <PreviewSection
         title={previewServices[city]?.title || previewServices["areas"]?.title}
         text={previewServices[city]?.text || previewServices["areas"]?.text}
       />
-      <MainServices />
-      <SectionList sections={section1} />
-      <ReviewBlock />
-      <SectionList sections={section2} />
-      <AreasService />
-      <SectionList sections={section3} />
       <ConclusionSection text={conclusion} />
     </div>
   );

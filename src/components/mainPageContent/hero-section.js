@@ -19,7 +19,7 @@ export function MainPageHero() {
   }, []);
 
   return (
-    <div className="relative w-screen h-[95vh] md:h-[105vh] flex items-center justify-center overflow-hidden">
+    <div className="relative w-screen min-h-[580px] h-[82vh] md:h-[88vh] flex items-center justify-center overflow-hidden">
       {/* Мгновенный фон для быстрого LCP */}
       <img
         src="/images/hero-sections/general-sarasota-renovation-tampa.webp"
@@ -86,7 +86,21 @@ export function MainPageHero() {
             2xl:top-[27%]
           "
         >
-          <div className="mb-6 sm:mb-10 flex flex-wrap gap-4 justify-center xl:justify-start w-full">
+          <a
+            href="#reviews"
+            className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-1.5 rounded-full bg-[#112e4d]/90 border border-[#f4a245]/60 text-white text-xs sm:text-sm font-semibold hover:bg-[#112e4d] transition mb-5 shadow-md"
+          >
+            <span className="text-[#f4a245] tracking-tight">★★★★★</span>
+            <span>
+              {SITE_CONFIG.googleRating} ({SITE_CONFIG.googleReviewCount} Google
+              Reviews)
+            </span>
+            <span className="text-white/40 hidden sm:inline">•</span>
+            <span className="text-[#f4a245] underline underline-offset-2">
+              Read Reviews
+            </span>
+          </a>
+          <div className="mb-6 sm:mb-8 flex flex-wrap gap-3 sm:gap-4 justify-center xl:justify-start w-full">
             <ContactButton
               type="estimate"
               variant="navblur"

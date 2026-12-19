@@ -14,6 +14,12 @@ const Burger = () => {
 
   const toggleBurger = () => setIsOpen(!isOpen);
   const closeBurger = () => setIsOpen(false);
+  const hasInlineReviews =
+    pathname === "/" ||
+    pathname.startsWith("/services") ||
+    pathname.startsWith("/areas");
+  const reviewsHref = hasInlineReviews ? "#reviews" : "/#reviews";
+  const estimateHref = hasInlineReviews ? "#estimate-form" : "/#estimate-form";
 
   useEffect(() => {
     setIsOpen(false);
@@ -102,6 +108,22 @@ const Burger = () => {
           </Link>
 
           <Link
+            href="/services"
+            onClick={closeBurger}
+            className="text-xl font-semibold hover:underline"
+          >
+            Services
+          </Link>
+
+          <a
+            href={reviewsHref}
+            onClick={closeBurger}
+            className="text-xl font-semibold hover:underline"
+          >
+            Reviews (5.0 ★)
+          </a>
+
+          <Link
             href="/about"
             onClick={closeBurger}
             className="text-xl font-semibold hover:underline"
@@ -125,13 +147,13 @@ const Burger = () => {
             Contact
           </Link>
 
-          <Link
-            href="/#estimate-form"
+          <a
+            href={estimateHref}
             onClick={closeBurger}
             className="text-xl font-bold company-yellow hover:underline"
           >
             Get Free Estimate
-          </Link>
+          </a>
         </div>
       </div>
     </div>

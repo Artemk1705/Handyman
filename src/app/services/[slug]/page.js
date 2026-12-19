@@ -62,19 +62,12 @@ export default async function ServicePage({ params }) {
   return (
     <>
       <HeroSection title={content.title} backgroundImage={backgroundImage} />
-      <EstimateForm defaultService={content.title} />
 
-      <PreviewSection
-        title={previewServices[slug]?.title}
-        text={previewServices[slug]?.text}
-      />
-
-      <MainServices />
       <SectionList sections={section1} />
 
-      <div className="block_reviews py-16 bg-gray-50">
-        <ReviewBlock />
-      </div>
+      <ReviewBlock />
+
+      <EstimateForm defaultService={content.title} />
 
       <SectionList sections={section2} />
       <SectionList sections={section3} />
@@ -82,6 +75,13 @@ export default async function ServicePage({ params }) {
       <FaqSection
         items={getServiceFaqs(slug, content.title)}
         title={`${content.title} FAQ`}
+      />
+
+      <MainServices />
+
+      <PreviewSection
+        title={previewServices[slug]?.title}
+        text={previewServices[slug]?.text}
       />
 
       <ConclusionSection text={content.conclusion} />

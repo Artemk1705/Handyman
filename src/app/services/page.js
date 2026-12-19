@@ -30,13 +30,11 @@ export default function ServicesMainPage() {
   return (
     <>
       <HeroSection title={content.title} backgroundImage={backgroundImage} />
-      <MainServices />
       <SectionList sections={section1} />
-      <div className="block_reviews py-16 bg-gray-50">
-        <ReviewBlock />
-      </div>
-      <SectionList sections={section2} />
+      <ReviewBlock />
       <EstimateForm />
+      <MainServices />
+      <SectionList sections={section2} />
       <SectionList sections={section3} />
       <ConclusionSection text={content.conclusion} />
     </>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { RightNav } from "@/components/navbarContent/rightBar";
 import Burger from "./burger";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,14 @@ import Image from "next/image";
 import { ContactButton } from "@/components/ui/contact-button";
 
 function Navbar() {
+  const pathname = usePathname();
+  const hasInlineReviews =
+    pathname === "/" ||
+    pathname.startsWith("/services") ||
+    pathname.startsWith("/areas");
+  const reviewsHref = hasInlineReviews ? "#reviews" : "/#reviews";
+  const estimateHref = hasInlineReviews ? "#estimate-form" : "/#estimate-form";
+
   return (
     <>
       <div className="hidden min-[1400px]:block">
@@ -34,6 +43,11 @@ function Navbar() {
                 </Link>
               </li>
               <li className="main_bar">
+                <a href={reviewsHref}>
+                  <Button variant="bordersq">reviews</Button>
+                </a>
+              </li>
+              <li className="main_bar">
                 <Link href="/about">
                   <Button variant="bordersq">about Us</Button>
                 </Link>
@@ -53,7 +67,7 @@ function Navbar() {
                   type="estimate"
                   variant="schedule"
                   text="GET ESTIMATE"
-                  href="/#estimate-form"
+                  href={estimateHref}
                 />
               </li>
             </ul>
