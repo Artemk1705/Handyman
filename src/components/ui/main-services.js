@@ -13,7 +13,7 @@ export function MainServices() {
             <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
               <Image
                 className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/timber-flooring-sarasota-tampa-venice-flooring-carpentry.png"
+                src="/images/services-logo/flooring-installation-sarasota-tampa-lvp-hardwood.png"
                 alt="LVP, laminate, and hardwood flooring installation in Sarasota and Tampa"
                 loading="lazy"
                 width={700}
@@ -70,7 +70,7 @@ export function MainServices() {
             <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
               <Image
                 className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/interior-painting-service-sarasota-home.png"
+                src="/images/services-logo/exterior-painting-service-sarasota-tampa-home.png"
                 alt="Exterior house stucco and trim painting in Florida"
                 loading="lazy"
                 width={700}
