@@ -20,8 +20,8 @@ const ReviewBlock = dynamic(
 
 export function Main() {
   return (
-    <main className="container">
-      <div className="main_content">
+    <main className="w-full overflow-x-hidden">
+      <div className="main_content w-full">
         <MainPageHero />
         <WorksSlider />
         <ReviewBlock />

@@ -19,7 +19,7 @@ export function MainPageHero() {
   }, []);
 
   return (
-    <div className="relative w-screen min-h-[580px] h-[82vh] md:h-[88vh] flex items-center justify-center overflow-hidden">
+    <div className="relative w-full min-h-[580px] h-[82vh] md:h-[88vh] flex items-center justify-center overflow-hidden">
       {/* Мгновенный фон для быстрого LCP */}
       <img
         src="/images/hero-sections/general-sarasota-renovation-tampa.webp"

@@ -31,7 +31,7 @@ export const ReviewBlock = () => {
   return (
     <section
       id="reviews"
-      className="block_reviews w-screen company-blue-bg py-12 sm:py-16 lg:py-20 px-4 scroll-mt-24"
+      className="block_reviews w-full company-blue-bg py-12 sm:py-16 lg:py-20 px-4 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto flex flex-col items-center text-center">
         <div className="text-white mb-8 sm:mb-10">
