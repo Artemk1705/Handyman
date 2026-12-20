@@ -296,7 +296,7 @@ export const CLOSETS_REMODEL_CONTENT = {
     "Hritsev Remodel provides professional closet remodeling services designed to improve storage, organization, functionality, and the overall appearance of your home.",
 };
 export const TRIM_MOULDING_CONTENT = {
-  title: "Trim & Moulding",
+  title: "Baseboards, Trim & Moulding",
   backgroundImage: HERO_IMAGES.trim,
   sections: [
     {
@@ -447,4 +447,106 @@ export const BATHROOM_REMODEL_CONTENT = {
 
   conclusion:
     "Hritsev Remodel provides professional bathroom remodeling services designed to improve comfort, functionality, durability, and the overall appearance of your home.",
+};
+
+export const TILE_INSTALLATION_CONTENT = {
+  title: "Tile Installation",
+  backgroundImage: HERO_IMAGES["tile-installation"],
+  sections: [
+    {
+      image: HERO_IMAGES.flooring3,
+      title: "Porcelain, Ceramic & Large-Format Floor Tile",
+      text: "Tile is one of the smartest, longest-lasting floor upgrades for Florida homes. Built to handle coastal humidity, pool traffic, sand, and daily wear, professionally installed porcelain and ceramic tile gives living rooms, hallways, kitchens, and lanais a crisp, high-end finish that stays easy to clean for decades.",
+    },
+    {
+      image: HERO_IMAGES.bathTile,
+      title: "Bathroom Floors, Walk-In Showers & Wet Areas",
+      text: "Bathrooms and laundry rooms demand clean layout lines and proper moisture protection. We remove dated tile and worn flooring, prep the subfloor flat, set modern marble-look planks or large-format porcelain tiles with consistent spacing, and finish the room with clean baseboards and sealed grout lines.",
+    },
+    {
+      image: HERO_IMAGES.bath,
+      title: "Shower Walls, Tub Surrounds & Waterproof Prep",
+      text: "Behind every great shower tile job is solid preparation. We focus on proper backer board, clean waterproofing, laser-straight layout rows, neat niche and edge trim cuts, and tight grout lines so your shower looks custom-built and stays protected against Florida moisture.",
+    },
+    {
+      image: HERO_IMAGES.kitchenCoastal,
+      title: "Kitchen Backsplashes & Feature Tile",
+      text: "A fresh tile backsplash can transform an entire kitchen in just a couple of days. From classic subway and zellige-style glazed ceramic to mosaic accents and stacked patterns, we measure carefully around outlets, cabinets, and range hoods for crisp, symmetric cuts.",
+    },
+    {
+      image: HERO_IMAGES.doors,
+      title: "Why Homeowners Choose Hritsev Remodel for Tile",
+      text: "Poor tile work shows immediately through uneven lippage, crooked grout lines, or hollow spots. Hritsev Remodel LLC takes the time to level slabs, use leveling clips on large-format tiles, protect surrounding rooms, and leave a spotless finished floor from Tampa Bay to Sarasota and Venice.",
+    },
+  ],
+  conclusion:
+    "From porcelain plank floors and bathroom walk-in showers to kitchen backsplashes, Hritsev Remodel provides clean, durable tile installation across Tampa Bay, Bradenton, Lakewood Ranch, Sarasota, and Venice.",
+};
+
+export const INTERIOR_PAINTING_CONTENT = {
+  title: "Interior Painting",
+  backgroundImage: HERO_IMAGES["interior-painting"],
+  sections: [
+    {
+      image: HERO_IMAGES.greatRoomPaint,
+      title: "Bright, Modern Interior Painting for Whole Homes & High Ceilings",
+      text: "Fresh interior paint is the fastest way to modernize an entire Florida home. Whether you are updating warm beige walls in a two-story great room, refreshing open-concept living areas and curved staircases, or painting bedrooms and hallways, we deliver smooth, even coats and razor-sharp cut lines.",
+    },
+    {
+      image: HERO_IMAGES.lakefrontPaint,
+      title: "Full Surface Protection & Thorough Wall Preparation",
+      text: "Great interior painting starts long before the roller touches the wall. We carefully cover floors, travertine tile, furniture, and countertops, remove switch plates, patch nail holes and hairline cracks, caulk baseboards and window trim, and prime dark colors so your new shade covers evenly.",
+    },
+    {
+      image: HERO_IMAGES.painting4,
+      title: "Accent Walls, Ceilings, Baseboards & Trim Enamel",
+      text: "Clean contrast between walls, ceilings, doors, and baseboards makes every room feel newer. We use washable matte or eggshell finishes on walls that stand up to strong Florida daylight, paired with durable satin or semi-gloss enamel on baseboards, crown moulding, casings, and interior doors.",
+    },
+    {
+      image: HERO_IMAGES.drywall1,
+      title: "Drywall Patching & Texture Blending Before We Paint",
+      text: "Unlike crews that paint straight over dents and bad patches, we repair holes, skim-coat removed accent walls, and match knockdown or orange peel textures first. That way you see one clean, uniform surface after painting instead of old repair shadows.",
+    },
+    {
+      image: HERO_IMAGES.remodel1,
+      title: "Why Choose Hritsev Remodel for Interior Painting",
+      text: "As a registered and insured Florida LLC with a 5.0-star Google rating, we show up on time, keep job sites tidy at the end of every day, and walk through every room with you before wrapping up. Text or attach photos in our estimate form for a fast, straightforward quote.",
+    },
+  ],
+  conclusion:
+    "Hritsev Remodel delivers clean, detail-focused interior painting for walls, ceilings, trim, doors, and high-ceiling living areas across Tampa Bay, St. Petersburg, Bradenton, Lakewood Ranch, Sarasota, and Venice.",
+};
+
+export const EXTERIOR_PAINTING_CONTENT = {
+  title: "Exterior Painting",
+  backgroundImage: HERO_IMAGES["exterior-painting"],
+  sections: [
+    {
+      image: HERO_IMAGES.expainting3,
+      title: "Florida Stucco & Exterior Home Painting Built for Sun and Rain",
+      text: "Florida UV rays, salt air, afternoon storms, and high humidity break down exterior paint faster than almost anywhere else in the country. We use thorough preparation and durable exterior acrylic coatings designed to keep stucco, trim, and entryways crisp and protected for years.",
+    },
+    {
+      image: HERO_IMAGES.expainting2,
+      title: "Pressure Washing, Stucco Crack Sealing & Chalk Priming",
+      text: "Exterior paint only lasts as long as the prep beneath it. Before painting, we pressure wash to clear mildew, algae, and loose dust, seal hairline stucco cracks with flexible elastomeric caulk, scrape peeling edges, and apply high-adhesion sealer/primer on chalky surfaces.",
+    },
+    {
+      image: HERO_IMAGES.siding1,
+      title: "Siding, Soffits, Fascia, Trim & Garage Doors",
+      text: "Freshly painted fascia boards, soffits, window trim, siding, and garage doors instantly lift curb appeal. We mask windows, pavers, landscaping, and driveways carefully so paint goes only where it belongs and every architectural detail looks clean from the street.",
+    },
+    {
+      image: HERO_IMAGES.expainting1,
+      title: "Pool Cages, Lanais & Outdoor Living Spaces",
+      text: "Outdoor living is half the lifestyle on Florida's Gulf Coast. We also refresh covered lanai ceilings, exterior stucco walls, pool deck areas, and outdoor framing so your backyard looks just as clean and inviting as the front of your home.",
+    },
+    {
+      image: HERO_IMAGES.waterfrontStairs,
+      title: "Why Choose Hritsev Remodel for Exterior Painting",
+      text: "Hritsev Remodel LLC is registered and insured in Florida with 5.0-star homeowner reviews across Sarasota, Bradenton, Lakewood Ranch, Venice, and Tampa Bay. We communicate clearly on weather scheduling, protect your property, and deliver durable curb appeal.",
+    },
+  ],
+  conclusion:
+    "Protect your home and boost curb appeal with thorough exterior preparation, stucco crack repair, and weather-resistant exterior painting across Tampa Bay, Bradenton, Lakewood Ranch, Sarasota, and Venice.",
 };

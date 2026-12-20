@@ -3,28 +3,103 @@ import Image from "next/image";
 
 export function MainServices() {
   return (
-    <div className="py-25 w-screen bg-neutral-200 text-neutral-900 ">
-      <div className="flex flex-col justify-between items-center py-10 company-blue-text">
-        <div className="font-bold uppercase mb-10">our services</div>
-        <h2 className="title-text-block mb-10">What We Do Best</h2>
+    <div className="py-16 sm:py-24 w-full bg-neutral-200 text-neutral-900 px-4">
+      <div className="flex flex-col justify-between items-center py-6 sm:py-10 company-blue-text">
+        <div className="font-bold uppercase mb-4">our services</div>
+        <h2 className="title-text-block mb-6 text-center">What We Do Best</h2>
       </div>
-      <div className="flex flex-col">
-        <div className="flex xl:flex-row justify-evenly gap-20 xl:gap-0 flex-col">
-          <Link href="/services/cabinets">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12 pt-4">
+          <Link href="/services/flooring">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
               <Image
                 className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/kitchen-renovation-remodeling-cabinet-installation.png"
-                alt="Painting the exterior of a home in sunny Sarasota Florida"
+                src="/images/services-logo/timber-flooring-sarasota-tampa-venice-flooring-carpentry.png"
+                alt="LVP, laminate, and hardwood flooring installation in Sarasota and Tampa"
                 loading="lazy"
                 width={700}
                 height={500}
               />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Flooring Installation</h3>
+                <p>
+                  LVP, laminate, and hardwood flooring installed with level
+                  subfloor prep, clean transitions, and crisp baseboards.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/tile-installation">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/sarasota-tampa-venice-tiling-flooring-bathroom-tiling.png"
+                alt="Porcelain, ceramic, and shower tile installation in Sarasota and Tampa"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Tile Installation</h3>
+                <p>
+                  Porcelain floors, bathroom walk-in showers, and kitchen
+                  backsplashes set flat with clean grout lines built to last.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/interior-painting">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/interior-painting-service-sarasota-home.png"
+                alt="Interior house painting in Sarasota, Lakewood Ranch, and Tampa"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Interior Painting</h3>
+                <p>
+                  Smooth wall finishes, high ceilings, trim, and doors painted
+                  with full floor protection and razor-sharp cut lines.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/exterior-painting">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/interior-painting-service-sarasota-home.png"
+                alt="Exterior house stucco and trim painting in Florida"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Exterior Painting</h3>
+                <p>
+                  Pressure washing, stucco crack sealing, priming, and durable
+                  UV-resistant exterior coats built for Florida weather.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/cabinets">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/kitchen-renovation-remodeling-cabinet-installation.png"
+                alt="Kitchen cabinet installation and painting in Sarasota Florida"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
                 <h3 className="service_icon_title">
-                  Cabinets Installation-Painting
+                  Cabinets Installation &amp; Painting
                 </h3>
-                <p className="">
+                <p>
                   Upgrade your space with professional cabinet installation and
                   painting. We prep, paint, and finish with quality care for a
                   smooth, durable look.
@@ -32,218 +107,180 @@ export function MainServices() {
               </div>
             </div>
           </Link>
-          <Link href="/services/texture-painting">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/interior-painting-service-sarasota-home.png"
-                alt="Handyman painting interior bedroom walls in Sarasota home"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">
-                  Texture, Painting (Exterior, Interior)
-                </h3>
-                <p className="">
-                  Refresh your property with expert texture and painting
-                  services. We prepare surfaces carefully and deliver clean,
-                  long-lasting interior and exterior finishes.
-                </p>
-              </div>
-            </div>
-          </Link>
-          <Link href="/services/flooring">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/sarasota-tampa-venice-tiling-flooring-bathroom-tiling.png"
-                alt="Painting the exterior of a home in sunny Sarasota Florida"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">Flooring, Tiling</h3>
-                <p className="">
-                  Transform your home with quality flooring and tile
-                  installation. We ensure proper preparation, clean layouts, and
-                  durable results built to last.
-                </p>
-              </div>
-            </div>
-          </Link>
-        </div>
-        <div className="flex xl:flex-row flex-col justify-evenly gap-20 xl:gap-0 pt-20">
-          <Link href="/services/general">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/general-home-improvement-handyman-sarasota.png"
-                alt="Handyman providing general home improvement services in Sarasota FL"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">
-                  General Home Improvements
-                </h3>
-                <p>
-                  We handle a wide range of home improvement projects. From
-                  repairs to upgrades, we deliver dependable workmanship and
-                  detail-focused service every time.
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link href="/services/carpentry">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/timber-flooring-sarasota-tampa-venice-flooring-carpentry.png"
-                alt="Handyman painting interior bedroom walls in Sarasota home"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">CARPENTRY</h3>
-                <p>
-                  Add style and function with custom carpentry services. We
-                  build, repair, and install detailed woodwork designed to match
-                  your space perfectly.
-                </p>
-              </div>
-            </div>
-          </Link>
-          <Link href="/services/doors-installation">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/doors-installation-doorframe.png"
-                alt="Painting the exterior of a home in sunny Sarasota Florida"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">DOORS INSTALLATION</h3>
-                <p className="">
-                  Upgrade your home with professional door installation
-                  services. We ensure accurate fitting, smooth operation, and a
-                  clean finished appearance every time.
-                </p>
-              </div>
-            </div>
-          </Link>
-        </div>
-        <div className="flex xl:flex-row flex-col justify-evenly gap-20 xl:gap-0 pt-20">
-          <Link href="/services/closet-remodel">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/closet-remodel-renovation.png"
-                alt="Handyman assembling flat-pack furniture in Sarasota home"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">CLOSETS REMODEL</h3>
-                <p className="">
-                  Maximize your storage space with custom closet remodeling. We
-                  create organized, functional, and modern designs tailored to
-                  your needs and lifestyle.
-                </p>
-              </div>
-            </div>
-          </Link>
           <Link href="/services/trim-moulding">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
               <Image
                 className="service_icon_picture group-hover:animate-bounce"
                 src="/images/services-logo/trim-baseboards-tampa-sarasota-installation.png"
-                alt="Painting the exterior of a home in sunny Sarasota Florida"
+                alt="Baseboards, trim, and moulding installation in Sarasota and Tampa"
                 loading="lazy"
                 width={700}
                 height={500}
               />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">Trim and Moulding</h3>
-                <p className="">
-                  Complete your interior with clean trim and baseboard
-                  installation. We deliver sharp finishes and precise fitting
-                  for a polished final appearance.
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Baseboards, Trim &amp; Moulding</h3>
+                <p>
+                  Complete your interior with clean baseboards, crown moulding,
+                  and decorative wall trim with tight mitered corners.
                 </p>
               </div>
             </div>
           </Link>
-          <Link href="/services/drywall-work">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
-              <Image
-                className="service_icon_picture group-hover:animate-bounce"
-                src="/images/services-logo/sarasota-tampa-drywall-intallation-remodeling.png"
-                alt="Painting the exterior of a home in sunny Sarasota Florida"
-                loading="lazy"
-                width={700}
-                height={500}
-              />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">Drywall work</h3>
-                <p className="">
-                  Get smooth, durable walls and ceilings with expert drywall
-                  services. We handle installation, patching, repairs, and
-                  finishing with professional care.
-                </p>
-              </div>
-            </div>
-          </Link>
-        </div>
-        <div className="flex xl:flex-row flex-col justify-evenly gap-20 xl:gap-0 pt-20">
           <Link href="/services/kitchen-remodel">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
               <Image
                 className="service_icon_picture group-hover:animate-bounce"
                 src="/images/services-logo/kitchen-design-remodeling-renovation-sarasota.png"
-                alt="Handyman assembling flat-pack furniture in Sarasota home"
+                alt="Kitchen remodeling in Sarasota and Tampa Bay"
                 loading="lazy"
                 width={700}
                 height={500}
               />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">KITCHEN REMODEL</h3>
-                <p className="">
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Kitchen Remodel</h3>
+                <p>
                   Create a modern kitchen with quality remodeling services. We
-                  handle cabinets, layouts, finishes, and details with
-                  craftsmanship built for everyday living.
+                  handle cabinets, layouts, finishes, and details built for
+                  everyday living.
                 </p>
               </div>
             </div>
           </Link>
           <Link href="/services/bathroom-remodel">
-            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-110">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
               <Image
                 className="service_icon_picture group-hover:animate-bounce"
                 src="/images/services-logo/bathroom-renovation.png"
-                alt="Painting the exterior of a home in sunny Sarasota Florida"
+                alt="Bathroom remodeling in Sarasota and Tampa Bay"
                 loading="lazy"
                 width={700}
                 height={500}
               />
-              <div className="xl:w-80 w-95 text-center company-blue-text">
-                <h3 className="service_icon_title">BATHROOM REMODEL</h3>
-                <p className="">
-                  Refresh your bathroom with professional remodeling solutions.
-                  We combine modern design, quality materials, and precise
-                  installation for lasting comfort.
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Bathroom Remodel</h3>
+                <p>
+                  Refresh your bathroom with modern tile, vanities, trim, and
+                  waterproof installation built for lasting comfort.
                 </p>
               </div>
             </div>
           </Link>
-        </div>
+          <Link href="/services/drywall-work">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/sarasota-tampa-drywall-intallation-remodeling.png"
+                alt="Drywall repair and texture matching in Sarasota and Tampa"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Drywall &amp; Texture</h3>
+                <p>
+                  Get smooth, durable walls and ceilings with expert drywall
+                  patching, finishing, and knockdown texture matching.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/doors-installation">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/doors-installation-doorframe.png"
+                alt="Interior and exterior door installation in Sarasota FL"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Doors Installation</h3>
+                <p>
+                  Upgrade your home with professional door installation,
+                  accurate fitting, smooth operation, and crisp casing.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/carpentry">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/timber-flooring-sarasota-tampa-venice-flooring-carpentry.png"
+                alt="Custom carpentry and framing in Sarasota and Tampa Bay"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Carpentry &amp; Decks</h3>
+                <p>
+                  Add style and function with custom carpentry, framing, porch
+                  rebuilds, composite decks, and finish woodwork.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/closet-remodel">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/closet-remodel-renovation.png"
+                alt="Custom closet remodeling in Sarasota FL"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Closets Remodel</h3>
+                <p>
+                  Maximize your storage space with custom shelving, hanging
+                  sections, and organized built-in closet systems.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/texture-painting">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/interior-painting-service-sarasota-home.png"
+                alt="Texture restoration and painting services in Sarasota FL"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">Texture &amp; Painting</h3>
+                <p>
+                  Complete wall and ceiling texture restoration paired with
+                  durable interior and exterior paint finishes.
+                </p>
+              </div>
+            </div>
+          </Link>
+          <Link href="/services/general">
+            <div className="group flex flex-col justify-evenly items-center transition duration-300 hover:scale-105">
+              <Image
+                className="service_icon_picture group-hover:animate-bounce"
+                src="/images/services-logo/general-home-improvement-handyman-sarasota.png"
+                alt="General home improvement and handyman services in Sarasota FL"
+                loading="lazy"
+                width={700}
+                height={500}
+              />
+              <div className="w-full max-w-xs text-center company-blue-text">
+                <h3 className="service_icon_title">
+                  General Home Improvements
+                </h3>
+                <p>
+                  Dependable home improvement upgrades, turnover repairs, and
+                  detail-focused workmanship for every room.
+                </p>
+              </div>
+            </div>
+          </Link>
       </div>
     </div>
   );

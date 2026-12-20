@@ -56,6 +56,42 @@ const SERVICE_SPECIFIC_FAQS = {
         "Yes, we match knockdown, orange peel, and smooth wall or ceiling finishes so repaired areas blend seamlessly once painted.",
     },
   ],
+  "interior-painting": [
+    {
+      question: "Do you paint two-story foyers, high ceilings, and trim?",
+      answer:
+        "Yes. We paint tall vaulted living rooms, two-story staircases, tray ceilings, bedrooms, baseboards, crown molding, and interior doors with full floor and furniture protection.",
+    },
+    {
+      question: "Do you patch drywall holes and caulk trim before painting?",
+      answer:
+        "Yes. We patch nail holes, dents, and cracks, caulk baseboards and casings, sand rough spots, and prime dark colors so the finished walls look smooth and uniform.",
+    },
+  ],
+  "exterior-painting": [
+    {
+      question: "Do you pressure wash and repair stucco cracks before painting?",
+      answer:
+        "Yes. Every exterior job includes pressure washing to remove mildew and dirt, sealing hairline stucco cracks with flexible elastomeric caulk, and priming chalky surfaces before applying two durable finish coats.",
+    },
+    {
+      question: "What exterior paint holds up best in Florida sun and humidity?",
+      answer:
+        "We use high-build, UV-resistant 100% acrylic exterior coatings engineered to resist fading, blistering, and mildew across Sarasota, Bradenton, Venice, and Tampa Bay.",
+    },
+  ],
+  "tile-installation": [
+    {
+      question: "What types of tile do you install?",
+      answer:
+        "We install porcelain and ceramic floor tile, wood-look tile planks, large-format marble-look porcelain, bathroom shower wall tile, mosaic tile, and kitchen backsplashes.",
+    },
+    {
+      question: "Do you handle demolition, slab leveling, and new baseboards?",
+      answer:
+        "Yes. We remove old tile or carpet, prep and level concrete slabs, install tile with leveling systems for flat seams, grout and seal cleanly, and reinstall or upgrade baseboards.",
+    },
+  ],
   "drywall-work": [
     {
       question: "Can you repair water-damaged ceilings and match Florida knockdown texture?",

@@ -31,6 +31,12 @@ export const HERO_IMAGES = {
     "/images/hero-sections/painting-interier-renovation-remodel-sarasota-tampa-paint.webp",
   "texture-painting":
     "/images/hero-sections/painting-interier-renovation-remodel-sarasota-tampa-paint.webp",
+  "interior-painting":
+    "/images/hero-sections/painting-interier-renovation-remodel-sarasota-tampa-paint.webp",
+  "exterior-painting":
+    "/images/cities/lakewood-ranch-fl-home-remodeling-handyman.webp",
+  "tile-installation":
+    "/images/hero-sections/tiling-sarasota-bathroom-remodel-flooring-tampa-renovation.webp",
   kitchen:
     "/images/hero-sections/kitchen-remodel-renovation-sarasota-cabinets-tampa.webp",
   "kitchen-remodel":

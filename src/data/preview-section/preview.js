@@ -50,9 +50,21 @@ export const previewServices = {
     title: "Interior and Exterior Texture & Painting with Lasting Results",
     text: `Enhance your property with professional texture and painting services for both interior and exterior spaces. We prepare surfaces carefully and deliver smooth, durable finishes that elevate your home.`,
   },
+  "interior-painting": {
+    title: "Crisp Interior Painting for Living Rooms, Ceilings, Walls & Trim",
+    text: `Transform your home's interior with smooth wall finishes, sharp cut lines, thorough floor protection, and durable low-VOC coatings tailored for bright Florida interiors across Tampa Bay, Sarasota, and Venice.`,
+  },
+  "exterior-painting": {
+    title: "Weather-Resistant Exterior Painting Built for Florida Sun & Rain",
+    text: `Protect your stucco, siding, trim, and fascia with proper pressure washing, elastomeric crack sealing, priming, and UV-resistant exterior coats designed for Florida's coastal climate.`,
+  },
   flooring: {
     title: "Expert Flooring Installation for Lasting Style and Durability",
     text: `Transform your space with professionally installed flooring. Whether it's laminate, vinyl, or hardwood, we ensure smooth, level results and clean edges that elevate any interior.`,
+  },
+  "tile-installation": {
+    title: "Precision Tile Installation for Floors, Showers & Backsplashes",
+    text: `Upgrade your floors, walk-in showers, bathrooms, and kitchen backsplashes with level subfloor prep, lippage-free porcelain and ceramic tile setting, and crisp sealed grout lines.`,
   },
   tiling: {
     title: "Professional Tile Installation for a Clean and Elegant Finish",

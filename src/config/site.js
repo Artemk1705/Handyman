@@ -16,15 +16,17 @@ export const SITE_CONFIG = {
 };
 
 export const SERVICE_OPTIONS = [
-  "Handyman & General Repairs",
-  "Interior / Exterior Painting",
-  "Drywall & Texture Repair",
-  "Flooring & Tile Installation",
+  "Flooring Installation (LVP / Laminate / Wood)",
+  "Tile Installation",
+  "Interior Painting",
+  "Exterior Painting",
   "Cabinet Installation & Painting",
-  "Doors, Trim & Baseboards",
+  "Baseboards, Doors & Trim",
+  "Kitchen / Bathroom Update",
+  "Drywall & Texture Repair",
   "Carpentry & Framing",
   "Closet Remodel",
-  "Kitchen / Bathroom Update",
+  "Handyman & General Repairs",
   "Other Home Improvement",
 ];
 
