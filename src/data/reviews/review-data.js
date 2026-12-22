@@ -1,5 +1,10 @@
 export const reviews = [
   {
+    name: "Ilda Aiello",
+    highlight: "Bathroom Refresh",
+    text: "Very professional, did a refresh to my bathroom, looks very nice.",
+  },
+  {
     name: "Christine Desiderio",
     highlight: "Accent Wall, Painting & TV Mounting",
     text: "Artem helped with an accent wall and did a great job painting a large wall in my garage that had tons of holes and screws and was not an easy canvas. He also mounted and hung a TV and everything looks great! He was great to communicate with, worked quickly and had very fair pricing. Glad to have found him for this job!",

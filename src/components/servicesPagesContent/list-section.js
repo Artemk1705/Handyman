@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export function SectionList({ sections }) {
   return (
-    <div className="w-screen">
+    <div className="w-full overflow-x-hidden">
       {sections.map((section, index) => {
         const isEven = index % 2 === 0;
 

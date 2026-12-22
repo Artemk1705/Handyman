@@ -421,25 +421,25 @@ export const BATHROOM_REMODEL_CONTENT = {
     },
 
     {
-      image: HERO_IMAGES.tilingHero,
+      image: HERO_IMAGES.tilePorcelainBath,
       title: "Complete Bathroom Remodeling Services",
       text: "Bathroom remodeling involves many different elements working together to create a functional and durable final result. We handle tile installation, drywall work, vanities, flooring, trim, painting, texture repairs, fixture preparation, and finishing details with careful planning and professional craftsmanship.\n\nEvery stage of the project is completed with attention to layout, moisture protection, clean installation, and smooth finishing work designed to improve both appearance and long-term durability.",
     },
 
     {
-      image: HERO_IMAGES.flooring3,
+      image: HERO_IMAGES.tileMarbleBath,
       title: "When It’s Time to Remodel Your Bathroom",
       text: "Water damage, outdated fixtures, worn surfaces, poor storage, cracked tile, aging finishes, and inefficient layouts are common signs that a bathroom remodel may be needed. Older bathrooms often lose functionality over time and may no longer meet the comfort or storage needs of the household.\n\nUpdating the bathroom can improve organization, increase comfort, modernize the appearance of the space, and help add long-term value to the property while making the room easier to maintain and enjoy.",
     },
 
     {
-      image: HERO_IMAGES.doors,
+      image: HERO_IMAGES.tileSubwayShower,
       title: "Attention to Detail Throughout the Project",
       text: "Bathroom remodeling requires careful preparation, accurate installation, and detailed finishing work to ensure the space looks professional and performs reliably over time. Poor workmanship can lead to uneven surfaces, moisture problems, damaged materials, and visible installation flaws.\n\nWe focus on clean construction, smooth finishes, secure installation, and detailed craftsmanship throughout every stage of the remodel to create a bathroom that feels finished, durable, and visually balanced.",
     },
 
     {
-      image: HERO_IMAGES.drywall1,
+      image: HERO_IMAGES.tilePatternShower,
       title: "Why Choose Hritsev Remodel",
       text: "Hritsev Remodel provides reliable bathroom remodeling services with a strong focus on craftsmanship, communication, and quality results. We understand that bathroom renovations are an important investment in both comfort and property value, which is why we approach every project with professionalism and attention to detail.\n\nOur goal is to create bathrooms that feel modern, functional, clean, and comfortable while delivering dependable service and long-lasting quality from start to finish.",
     },
@@ -464,17 +464,17 @@ export const TILE_INSTALLATION_CONTENT = {
       text: "Bathrooms and laundry rooms demand clean layout lines and proper moisture protection. We remove dated tile and worn flooring, prep the subfloor flat, set modern marble-look planks or large-format porcelain tiles with consistent spacing, and finish the room with clean baseboards and sealed grout lines.",
     },
     {
-      image: HERO_IMAGES.bath,
+      image: HERO_IMAGES.tileSubwayShower,
       title: "Shower Walls, Tub Surrounds & Waterproof Prep",
       text: "Behind every great shower tile job is solid preparation. We focus on proper backer board, clean waterproofing, laser-straight layout rows, neat niche and edge trim cuts, and tight grout lines so your shower looks custom-built and stays protected against Florida moisture.",
     },
     {
-      image: HERO_IMAGES.kitchenCoastal,
-      title: "Kitchen Backsplashes & Feature Tile",
-      text: "A fresh tile backsplash can transform an entire kitchen in just a couple of days. From classic subway and zellige-style glazed ceramic to mosaic accents and stacked patterns, we measure carefully around outlets, cabinets, and range hoods for crisp, symmetric cuts.",
+      image: HERO_IMAGES.tilePatternShower,
+      title: "Feature Tile, Walk-In Showers & Kitchen Backsplashes",
+      text: "Decorative patterned porcelain, classic subway tile, zellige-style ceramic, and mosaic accents can transform a shower or kitchen in just a few days. We measure carefully around niches, fixtures, outlets, and corners for crisp, symmetric cuts and clean grout spacing.",
     },
     {
-      image: HERO_IMAGES.doors,
+      image: HERO_IMAGES.tileMarbleBath,
       title: "Why Homeowners Choose Hritsev Remodel for Tile",
       text: "Poor tile work shows immediately through uneven lippage, crooked grout lines, or hollow spots. Hritsev Remodel LLC takes the time to level slabs, use leveling clips on large-format tiles, protect surrounding rooms, and leave a spotless finished floor from Tampa Bay to Sarasota and Venice.",
     },

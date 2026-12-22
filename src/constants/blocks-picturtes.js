@@ -95,6 +95,14 @@ export const HERO_IMAGES = {
     "/images/content-blocks/composite-deck-steps-carpentry-sarasota.webp",
   waterfrontStairs:
     "/images/content-blocks/waterfront-composite-stairs-railing-sarasota.webp",
+  tileMarbleBath:
+    "/images/content-blocks/tile-marble-bathroom-walls-floor-sarasota.webp",
+  tilePorcelainBath:
+    "/images/content-blocks/tile-large-format-porcelain-walkin-shower-sarasota.webp",
+  tileSubwayShower:
+    "/images/content-blocks/tile-white-subway-tub-surround-shower-sarasota.webp",
+  tilePatternShower:
+    "/images/content-blocks/tile-patterned-porcelain-walkin-shower-sarasota.webp",
   tilingHero:
     "/images/hero-sections/tiling-sarasota-bathroom-remodel-flooring-tampa-renovation.webp",
   trimDrywall:

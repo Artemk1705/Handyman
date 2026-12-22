@@ -158,7 +158,7 @@ const LOCAL_BUSINESS_JSON_LD = {
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
-    reviewCount: "18",
+    reviewCount: "19",
     bestRating: "5",
     worstRating: "1",
   },

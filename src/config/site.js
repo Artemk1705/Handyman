@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   googleBusinessUrl: "https://share.google/pZzH5CP5GkG48B9vH",
   googleReviewUrl: "https://g.page/r/CdgrZZYtzxk0EAI/review",
   googleRating: "5.0",
-  googleReviewCount: 18,
+  googleReviewCount: 19,
   googleAdsId: "AW-18199502292",
   googleAdsCallConversion: "AW-18199502292/kiCoCP60vrscENS7meZD",
   googleAdsFormConversion: "AW-18199502292/TVBWCKWDj8sdENS7meZD",
